@@ -1,0 +1,22 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:08:55Z
++ hostname
+e92ee3e3c638
++ printf 'Nomad allocation %s\n' ee44fb16-a9c4-e033-a329-899dccaf07dc
+Nomad allocation ee44fb16-a9c4-e033-a329-899dccaf07dc
++ uname -a
+Linux e92ee3e3c638 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run plots
++ /opt/tljh/user/bin/python -u -m part2 plots --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
++ run report
++ /opt/tljh/user/bin/python -u -m part2 report --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
++ run audit
++ /opt/tljh/user/bin/python -u -m part2 audit --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:09:08Z

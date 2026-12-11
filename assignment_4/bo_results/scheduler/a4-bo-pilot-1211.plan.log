@@ -1,0 +1,16 @@
++ Job: "a4-bo-pilot-1211"
++ Task Group: "part2" (1 create)
+  + Task: "pipeline" (forces create)
+
+Scheduler dry-run:
+- All tasks successfully allocated.
+
+Job Modify Index: 0
+To submit the job with version verification run:
+
+nomad job run -check-index 0 -var="project=/nfs/home/fqu0882/mlds490/assignment4-20261211" -var="data=/nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input" -var="output=/nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results" -var="device=cpu" -var="stage=pilot" -var="uid_gid=1215063748:1215063748" /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results/scheduler/a4-bo-pilot-1211.nomad.hcl
+
+When running the job with the check-index flag, the job will only be run if the
+job modify index given matches the server-side version. If the index has
+changed, another user has modified the job and the plan's results are
+potentially invalid.

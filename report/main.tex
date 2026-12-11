@@ -1,0 +1,418 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{placeins}
+\usepackage[compact]{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Hyperparameter Optimization on Federated EMNIST Digits},pdfauthor={Yuxuan Liang},pdfsubject={MLDS 490 Assignment 4}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\evidence}[1]{\par\smallskip\noindent\textit{Evidence:} #1\par}
+\newcommand{\Fone}{F_1}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,frame=single,rulecolor=\color{black!20},aboveskip=8pt,belowskip=8pt}
+\setlength{\emergencystretch}{2em}
+\linespread{0.94}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\headheight}{15pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\newcommand{\StudentName}{Yuxuan Liang}
+\newcommand{\GitHubUsername}{yuxuanliang1}
+\newcommand{\RepositoryName}{MLDS490-Assignment4}
+\newcommand{\RepositoryURL}{https://github.com/yuxuanliang1/MLDS490-Assignment4}
+\newcommand{\SubmissionDate}{December 11, 2026}
+\newcommand{\PublicRepository}{\href{\RepositoryURL}{\texttt{\RepositoryURL}}}
+\newcommand{\SD}{\operatorname{SD}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{MLDS 490 Assignment \#4 - Report}
+\fancyfoot[C]{\thepage}
+
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\large\bfseries MLDS 490 Advanced Algorithms for Artificial Intelligence\par}
+\textbf{Assignment \#4} \quad \StudentName \quad \SubmissionDate\par
+{\small GitHub \texttt{\GitHubUsername} \quad Repository \texttt{\RepositoryName}\par
+\href{\RepositoryURL}{\texttt{\RepositoryURL}}\par}
+\end{center}
+
+
+\section{Shared experimental protocol}
+\label{sec:protocol}
+
+\subsection{Data and preprocessing}
+We pooled the instructor-supplied, LEAF-derived client arrays and kept digits 0--9 \cite{assignment4,leaf}. Both searches used the same stratified split (seed 490): 7,614 fitting and 1,903 validation examples. The 1,049 held-out digits were reserved for the final refits' evaluation (Table~\ref{tab:data}).
+
+\begin{table}[htbp]
+\centering
+\caption{Digit counts in the shared experimental partitions. Development is the union of fitting and validation.}
+\label{tab:data}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{10}{S[table-format=4.0]}@{}}
+\toprule
+Partition & {0} & {1} & {2} & {3} & {4} & {5} & {6} & {7} & {8} & {9} \\
+\midrule
+Development & 999 & 1094 & 904 & 1015 & 897 & 819 & 907 & 997 & 930 & 955 \\
+Fitting     & 799 & 875  & 723 & 812  & 718 & 655 & 726 & 798 & 744 & 764 \\
+Validation  & 200 & 219  & 181 & 203  & 179 & 164 & 181 & 199 & 186 & 191 \\
+Held-out    & 103 & 114  & 118 & 101  & 100 & 85  & 105 & 114 & 115 & 94  \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The fitting-set mean border intensity (0.99999954) exceeded 0.5, so the $28\times28$ images were inverted to $1-x$ and flattened to 784 features. The two-epoch ReLU pilot at batch 16 rose from 0.021 to 0.902 validation macro-F1 after this change.
+
+\subsection{Model, search space, and evaluation}
+Both searches trained the same $784$--$64$--$10$ MLP with cross-entropy and plain mini-batch SGD at learning rate 0.10. Each fit started with Xavier-uniform weights and zero biases (initialization seed 49004, shuffling seed 49005). An epoch over $N$ examples uses $\lceil N/B\rceil$ updates, retaining the final short batch. The hyperparameter domain contains 3,027 pairs,
+\begin{equation}
+  \mathcal H = \{16,\ldots,1024\}\times
+  \{\mathrm{ReLU},\mathrm{sigmoid},\tanh\},
+  \label{eq:space}
+\end{equation}
+where $B$ is batch size and $a$ is the hidden activation.
+
+For each scored checkpoint, predictions are pooled over the entire evaluation partition. For digit $c$, let $\mathrm{TP}_c$, $\mathrm{FP}_c$, and $\mathrm{FN}_c$ denote its pooled confusion counts. We use
+\begin{equation}
+  \Fone = \frac{1}{10}\sum_{c=0}^{9}
+  \frac{2\mathrm{TP}_c}{2\mathrm{TP}_c+\mathrm{FP}_c+\mathrm{FN}_c},
+  \label{eq:f1}
+\end{equation}
+with a zero contribution for an undefined class score. Both selected models were initialized afresh and given 16 passes over the same 9,517 pooled development digits, matching the existing GA refit schedule. The different batch sizes give 880 SGD updates for GA and 9,520 for BO. Each held-out result is measured once after this refit. Plateau validation macro-F1 uses the search candidate, whereas refit training macro-F1 uses the fresh model and pooled data.
+
+\subsection{Non-finite values}
+\label{sec:nonfinite}
+On fixed 32-example fitting and 64-example validation slices, both searches detected injected NaN loss, Inf logits, and a NaN objective for $(16,\mathrm{ReLU})$. The loss check fired after two updates in epoch 1. The logit guard stopped argmax, and a separate Inf prediction-array check raised before aggregation. GA logged the failed pair and stage, then stopped before caching or selection. BO logged the failure without registration and continued. The finite zero control was eligible and separately verified in GA and BO.
+
+\section{Part 1. Genetic algorithm}
+\label{sec:ga}
+
+\subsection{Population, selection, and replacement}
+We started with 12 uniformly sampled members from \eqref{eq:space} and used search seed 49001. An individual's fitness $s_i$ is validation macro-F1 after eight epochs on the fitting subset. For a population of size $n$, independent parent draws with replacement use
+\begin{equation}
+  p_i =
+  \begin{cases}
+  s_i / \sum_j s_j, & \sum_j s_j>0,\\
+  1/n,              & \sum_j s_j=0.
+  \end{cases}
+  \label{eq:roulette}
+\end{equation}
+The zero-total branch uses a uniform draw over the current population. A one-point cut between the two genes swaps the activations. With independent probabilities 0.35 for batch size and 0.25 for activation, mutation resets each chosen gene uniformly over its entire domain, including its current value.
+
+In each of 12 generations, two parent pairs yield four offspring. The offspring replace the four oldest incumbents, with earlier insertion breaking age ties, following the age-based rule in the Week 11 lecture \cite[slide 22]{gaSlides}. Identical configurations reuse cached fitness while retaining separate member IDs and ages. The reported pair comes from the highest-fitness member of generation 12, with earliest insertion breaking a fitness tie. We also retained the highest historical score to measure how replacement affected the final selection.
+
+\subsection{Scientific validation and edge cases}
+\textbf{Tests for validating the correctness of your algorithm}. Across 60,000 parent draws per vector (seeds 2201--2203), the largest error was 0.00255 versus the 0.01 tolerance, and the zero-weight member was never drawn (Table~\ref{tab:roulette}). In the age control, IDs 0--2 tied for oldest. Admitting children 4 and 5 (fitness 0.20 and 0.30) evicted IDs 0 and 1, leaving IDs 2--5 at ages 2, 1, 0, 0. ID 2 won the current 0.75 tie. Evicted ID 0 retained the historical 0.99 record. See Sections~\ref{sec:nonfinite} and~\ref{sec:ga-comparison} for the non-finite and random-search controls.
+
+\begin{table}[htbp]
+\centering
+\caption{Roulette-selection control. Each row uses 60,000 draws with a maximum absolute error tolerance of 0.01.}
+\label{tab:roulette}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l S[table-format=4.0,group-digits=none] c c@{}}
+\toprule
+Input fitness & {Seed} & Expected probabilities & Observed probabilities \\
+\midrule
+$(0,0.25,0.75)$ & 2201 & $(0,0.25,0.75)$ & $(0,0.24805,0.75195)$ \\
+$(0,0,0)$       & 2202 & $(1/3,1/3,1/3)$ & $(0.33390,0.33443,0.33167)$ \\
+$(0.5,0.5,0.5)$ & 2203 & $(1/3,1/3,1/3)$ & $(0.33495,0.33078,0.33427)$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Edge cases}. Table~\ref{tab:ga-edge} records boundary and metric checks. In the constant-prediction case, the true counts were $(8,1,1,0,\ldots,0)$ and every prediction was zero. Equation~\eqref{eq:f1} gives $(16/18)/10$, which checks pooling over all ten digits, including absent classes.
+
+\begin{table}[htbp]
+\centering
+\caption{GA operator and evaluation edge cases.}
+\label{tab:ga-edge}
+\begin{tabularx}{\linewidth}{@{}P{0.27\linewidth}Y@{}}
+\toprule
+Case & Intervention and observed evidence \\
+\midrule
+Crossover and repeated parents &
+The cross of $(16,\mathrm{ReLU})$ and $(1024,\mathrm{sigmoid})$ swapped activations. Weighted roulette produced 18,827 identical-parent pairs. In the duplicate-member control (seed 2204), all four population slots shared one fitness call and scored 0.5 each, so their mean and maximum were both 0.5. \\
+Batch endpoints and remainder &
+Forced mutation reached batch sizes 16 and 1024. On the fitting set their last batches held 14 and 446 examples. A 35-item input at batch size 16 yielded batches of 16, 16, and 3. \\
+Constant classifier &
+The zero-only prediction control returned 0.08888889, with digit 0 contributing $16/18$ and all other digits contributing zero. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We tested whether mutation can restore a missing activation and improve search coverage. The synthetic objective was $c_a-|B-317|/2048$, with $c_a=(0.60,0.70,1.00)$ for ReLU, sigmoid, and tanh. Enumeration over \eqref{eq:space} located the optimum $(317,\tanh)$ at 1.000. For each seed 410--421, the two arms started from the same 12 ReLU or sigmoid members (initial seed equal to search seed plus 10,000) and had 48 offspring attempts. One arm disabled both resets. Crossover alone can only inherit activations already present, so we expected zero tanh recovery in that arm and recovery in at least ten runs with mutation. Table~\ref{tab:mutation} confirms those predictions. Mutation also cut both optimality gaps and more than doubled coverage. Neither arm visited the exact optimum in the 12 runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Mutation ablation over 12 paired seeds. Gaps are measured from the enumerated optimum. Coverage counts unique evaluated pairs.}
+\label{tab:mutation}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l c c S[table-format=1.5] S[table-format=1.5] S[table-format=2.2]@{}}
+\toprule
+Mutation & Tanh seen & Tanh final & {Final gap} & {Best gap} & {Coverage} \\
+\midrule
+Disabled & $0/12$  & $0/12$  & 0.37749 & 0.33381 & 16.00 \\
+Enabled  & $12/12$ & $12/12$ & 0.02962 & 0.02181 & 39.67 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+With batch 64, ReLU, and eight epochs, permuting fitting labels (seed 49005) preserved class counts and left 723 labels unchanged. The paired fits used 952 updates and original validation labels. Macro-F1 fell from 0.910320 to 0.056652, exceeding the expected decrease of 0.15. This control ran outside the GA population.
+
+\subsection{Search results and final refit}
+Figure~\ref{fig:ga-population} shows that mean fitness rose from 0.700 to 0.823. Generations 0--4 had the same unrounded maximum (0.874703972 to nine decimals). ID 7, $(126,\tanh)$, led generations 0--1. When it was evicted at generation 2, new ID 17 (parents 5 and 7) carried the same genotype and reused its exact score through generation 4. After ID 17 left at generation 5, the maximum fell to 0.813990442, held by copies of $(494,\tanh)$ in generations 5--7. Across all 46 unique fits, none beat the initial best. Age-based turnover explains why that genotype was absent at generation 12, when ID 56, $(176,\mathrm{ReLU})$, won at 0.867336.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/ga-population.png}
+\caption{GA population mean and maximum validation macro-F1 after eight-epoch candidate fits. Circles show means and diamonds show maxima. Generation 0 is the initial population.}
+\label{fig:ga-population}
+\end{figure}
+
+GA initialization and resets draw uniformly over legal integers. Of 1,009 batch sizes, 768 exceed 256 (76.1\%) and 48 are below 64 (4.8\%). Figure~\ref{fig:ga-coverage} shows that 10/12 initial members and 41/46 unique evaluations exceeded 256, with none below 64. Recombination and selection shape coverage after initialization. There were 17 ReLU, 9 sigmoid, and 20 tanh evaluations, 14 reused scores, and 11 distinct final pairs. The evaluated maxima were 0.875 at or below 256 and 0.840 above 256.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/ga-coverage.png}
+\caption{\textbf{Non-standard plot}. GA search coverage under the eight-epoch validation objective. Each dot is an evaluated pair, colored by validation macro-F1. Rings mark final-population membership, the star marks the selected pair, and the diamond marks the historical best.}
+\label{fig:ga-coverage}
+\end{figure}
+
+Under the shared 16-epoch refit, $(176,\mathrm{ReLU})$ reached 0.914529 training macro-F1 (Figure~\ref{fig:ga-refit}) and 0.909231 held-out macro-F1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/ga-training.png}
+\caption{GA-selected refit. Circles show training macro-F1 on the full development set after each epoch of the 16-epoch schedule.}
+\label{fig:ga-refit}
+\end{figure}
+
+\section{Part 2. Bayesian optimization}
+\label{sec:bo}
+
+\subsection{Checkpoint rule and surrogate}
+BO scored each model at a reproducible plateau checkpoint. Let $\bar L^{-}_t$ and $\bar L^{+}_t$ be the means of the per-epoch fitting cross-entropy in the preceding and most recent eight-epoch windows, respectively. Starting at epoch $t=32$, we stopped after five consecutive checks satisfied
+\begin{equation}
+  \left|\bar L^{+}_t-\bar L^{-}_t\right|
+  \leq \max\!\left(0.0015,\;0.025\left|\bar L^{-}_t\right|\right).
+  \label{eq:plateau}
+\end{equation}
+A fit still active at epoch 96 continued with the same weights, optimizer, and shuffle state up to a hard cap of 384 epochs. At the plateau we evaluated validation macro-F1. For a fit unresolved at the hard cap, we logged its validation score for diagnosis and excluded that score from GP updates and selection.
+
+The search used \texttt{bayesian-optimization}~3.4.0 \cite{bayesopt}. The fixed Mat\'ern-$5/2$ GP used a length scale of 160 on the linear batch axis and 1 per one-hot category coordinate, standardized targets, and regularization of $10^{-5}$. With seed 49002 and $\xi=0.01$, Expected Improvement (EI) \cite[slide 12]{boSlides} ranked 4,096 iid legal pairs per adaptive proposal. The package draws batch integers uniformly and activates each category with equal probability. The six fixed anchors, covering all activations, are separate from that sampler. A previously evaluated proposal triggers one seeded uniform draw from the unseen set. The best registered score wins, with the earliest trial breaking ties.
+
+\subsection{Scientific validation and edge cases}
+\textbf{Tests for validating the correctness of your algorithm}. On the smooth control objective $0.60+d_a+0.28\exp[-((B-m_a)/w_a)^2]$, triples $(d_a,m_a,w_a)$ were $(0,700,180)$, $(0.06,180,130)$, and $(0.12,317,140)$ for ReLU, sigmoid, and tanh. Enumeration located $(317,\tanh)$ at 1.000000. Across seeds 910--917, both methods evaluated 22 distinct pairs. BO used the six official anchors and uniform search drew without replacement. We expected BO to have a smaller final gap and at least as many tanh winners. See Sections~\ref{sec:nonfinite} and~\ref{sec:sensitivity} for the non-finite and continuation checks.
+
+BO trailed at six evaluations and had a smaller mean gap by 12 and at the final budget (Table~\ref{tab:bo-control}). Both methods visited tanh in all eight runs, and BO selected it in eight versus seven for random search. Neither found the exact optimum. These gains arise under a smooth objective and include the fixed BO anchors.
+
+\begin{table}[htbp]
+\centering
+\caption{Known-optimum BO control over eight seeds. Each gap is the mean difference between the enumerated optimum and the best score seen by the given evaluation count.}
+\label{tab:bo-control}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l *{3}{S[table-format=1.6]} c c@{}}
+\toprule
+Method & {Gap at 6} & {Gap at 12} & {Gap at 22} & Best was tanh & Exact pair \\
+\midrule
+BO             & 0.141058 & 0.005591 & 0.000380 & $8/8$ & $0/8$ \\
+Uniform random & 0.111620 & 0.071756 & 0.053096 & $7/8$ & $0/8$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Edge cases}. The endpoint trials at batches 16 and 1024 used final batches of 14 and 446 and totals of 32,844 and 1,408 updates. The GP registered 5 ReLU, 6 sigmoid, and 5 tanh trials. In the driver controls, a forced repeat of $(16,\mathrm{ReLU})$ was replaced by $(326,\mathrm{ReLU})$, trial 1 won a three-way tie at 0.5, and interruption at trial 7 replayed $(335,\mathrm{sigmoid})$ and matched the uninterrupted observation sequence. A digit control with caps of 4 and 6 logged 0.3101 at epoch 6 and registered no score.
+
+\subsection{Sensitivity to the plateau criterion}
+\label{sec:sensitivity}
+We replayed the selected and slow sigmoid fits, then continued each for 48 epochs with the same optimizer and shuffle state. Stability required an F1 change of at most 0.005 and an eight-epoch mean loss change of at most 10\%, both in magnitude. Neither met both conditions (Table~\ref{tab:continuation}). The selected fit's loss fell 34.2\% with little F1 movement. The slow fit's loss fell 11.1\% and its F1 rose 0.011841, so improvement continued after its checkpoint.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity to 48 additional epochs. Fitting loss averages the final eight epochs of each window. Changes use the unrounded scores.}
+\label{tab:continuation}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l S[table-format=3.0] *{2}{S[table-format=1.5]} *{2}{S[table-format=1.6]} S[table-format=+1.6]@{}}
+\toprule
+& & \multicolumn{2}{c}{Mean fitting loss} & \multicolumn{2}{c}{Validation macro-F1} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Configuration & {Stop} & {At stop} & {Later} & {At stop} & {Later} & {$\Delta F_1$} \\
+\midrule
+16, sigmoid   & 174 & 0.01691 & 0.01114 & 0.963490 & 0.964064 & +0.000575 \\
+1024, sigmoid & 176 & 0.52636 & 0.46770 & 0.851199 & 0.863040 & +0.011841 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Search results, surrogate coverage, and final refit}
+Of 22 fits, 20 passed the first cap and 16 met \eqref{eq:plateau} and entered the GP. The best rose from 0.962709 at trial 1 to 0.963490 at trial 9 (batch 16, sigmoid, epoch 174; Figure~\ref{fig:bo-progress}). Three anchors exceeded 256 and one was below 64. Across all fits, 15 exceeded 256 and three were below 64. These are evaluated trials after EI ranking and fallback. The uniform counts in Section~\ref{sec:ga} describe the candidate pool.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\linewidth]{figures/bo-progress.png}
+\caption{BO validation progress across 22 unique fits. The dotted divider ends the six-pair initial design. Circles show registered plateau scores, crosses show diagnostic hard-cap scores, and the star marks the winner. The step line uses registered observations.}
+\label{fig:bo-progress}
+\end{figure}
+
+Trials 3, 14, 16, and 17 (ReLU batches 512, 517, 520, and 519) shared an unrounded cap macro-F1 of 0.9551546546470162. Trials 20 and 22 (523 and 524) shared 0.9551347809046173. The driver replaced duplicate ReLU proposals 517, 519, 520, and 523 before trials 15, 18, 19, and 21, respectively, with $(802,\mathrm{sigmoid})$, $(862,\mathrm{ReLU})$, $(132,\mathrm{sigmoid})$, and $(937,\tanh)$.
+
+All six replays used initialization seed 49004 and shuffle seed 49005. The first 14 batches per epoch had their specified sizes. The respective last batches held 446, 376, 334, 348, 292, and 278 examples, for 15 updates per epoch and 5,760 per fit. The replays reproduced the archived loss traces, epoch-384 scores, and confusion matrices exactly. Within each equal-score group, predicted labels and confusion matrices matched exactly, while weights and logits differed for every pair. The two groups differed on one of 1,903 labels. Equal update counts left different batch boundaries and gradients.
+
+The six capped fits never passed a plateau check. At epoch 384, their window-mean differences of 0.002098--0.002135 exceeded tolerances of 0.001951--0.001954. ReLU at batch 16 took 32,844 updates (476 per epoch) to reach five consecutive passing checks at epoch 69. Its final difference of 0.001204 was below the absolute floor of 0.0015. The larger update budget may help explain why its loss entered that regime sooner in epochs.
+
+Exclusion preserved the plateau objective and left this ReLU interval without local observations in the fitted GP (Figure~\ref{fig:bo-surrogate}). Replay recovered all 16 original adaptive proposals, including the four duplicates. ReLU at 517 had the same replayed mean (0.923497), posterior standard deviation (0.030828), and EI (0.000681) before trials 14 and 15 because the capped trial added no observation. The replay verifies a repeat proposal with unchanged evidence at that pair. Isolating the role of posterior uncertainty would require varying it independently of the mean and candidate draws.
+
+In a separate validation-only \emph{plateau-or-cap} run, we registered finite hard-cap F1 using the same 22-fit budget, anchors, and acquisition seed. Five of the 22 observations entered at the cap. ReLU visits to batches 512--524 fell from six to one, the initial anchor. The selected pair was again $(16,\mathrm{sigmoid})$ at 0.963490. This sensitivity check shows that changing cap registration changed the adaptive trajectory for this run.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.84\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/bo-surrogate.png}
+\caption{Posterior mean and one-standard-deviation bands. Dots are registered plateau scores, crosses are capped scores, and the star marks the winner.}
+\end{subfigure}\par\smallskip
+\begin{subfigure}{0.84\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/bo-trial-order.png}
+\caption{\textbf{Non-standard plot}. Trial order and batch size. Shapes distinguish activations, crosses mark capped ReLU fits, and shading marks the initial design and the capped interval.}
+\end{subfigure}
+\caption{BO surrogate and evaluated trial sequence. The GP uses the 16 registered plateau scores.}
+\label{fig:bo-surrogate}
+\end{figure}
+
+Under the shared 16-epoch refit, $(16,\mathrm{sigmoid})$ reached 0.935520 training macro-F1 (Figure~\ref{fig:bo-refit}) and 0.928671 held-out macro-F1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{figures/bo-training.png}
+\caption{BO-selected refit. Circles show training macro-F1 on the full development set after each epoch of the 16-epoch schedule.}
+\label{fig:bo-refit}
+\end{figure}
+
+\section{Cross-method comparison and limitations}
+\label{sec:comparison}
+
+Table~\ref{tab:comparison} separates checkpoint effects from the final refit comparison. At the official initialization seed, the new BO-selected eight-epoch score of 0.895763 matched a direct run of the GA candidate routine, including its complete validation confusion matrix. The common eight-epoch gap was 0.028427. Re-evaluating the GA pair under \eqref{eq:plateau} at epoch 255 narrowed the official cross-objective gap of 0.096154 to a common-plateau gap of 0.002468. The held-out difference was 0.019439 in favor of BO under the shared 16-epoch refit schedule.
+
+\begin{table}[htbp]
+\centering
+\caption{Objective-by-configuration comparison at official seed 49004 and the original held-out outcomes. Bold validation entries were the original selection objectives. Search totals include capped trials.}
+\label{tab:comparison}
+\begin{tabularx}{\linewidth}{@{}P{0.45\linewidth}RR@{}}
+\toprule
+Measurement & Genetic algorithm & Bayesian optimization \\
+\midrule
+Selected batch and activation & 176, ReLU & 16, sigmoid \\
+Eight-epoch validation macro-F1 & \textbf{0.867336} & 0.895763 \\
+Common-plateau validation macro-F1 & 0.961021 & \textbf{0.963490} \\
+\midrule
+Held-out macro-F1, 16-epoch refit & 0.909231 & 0.928671 \\
+Unique search fits & 46 & 22 \\
+Total search SGD updates & 7,672 & 260,851 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Genetic algorithm}
+\label{sec:ga-comparison}
+The top member's roulette probability was only 10.42\% initially and 8.78\% in generation 12, compared with 8.33\% under uniform selection. The GA evaluated no batch below 64. At 46 unique eight-epoch fits, all three uniform searches (seeds 49101--49103) beat the GA historical best of 0.874704, reaching 0.935302, 0.929030, and 0.922741 at ReLU batches 27, 37, and 45. Weak selection pressure and sparse small-batch coverage are plausible contributors. This compares one GA trajectory with three random searches, and equal fit counts allow different SGD update budgets.
+
+\subsection{Bayesian optimization}
+Sequential EI found the strongest plateau score in the observed search. Six of 22 fits (27.3\%) clustered at capped ReLU batches 512--524, spent 34,560 updates, and furnished no GP observations. Replay showed the same posterior and EI at ReLU batch 517 on two consecutive proposals when its capped score was excluded. BO used fewer fits but 260,851 search updates versus 7,672 for GA. A comparison of efficiency would need repeated runs at matched compute budgets.
+
+\subsection{Initialization sensitivity of fixed configurations}
+Five paired initialization seeds shared shuffle seed 49005. We scored epoch eight and continued the same trajectories under the official stopping rule. All 15 fits reached the plateau. Their stopping epochs ranged from 173--177 for $(16,\mathrm{sigmoid})$, 66--69 for $(16,\mathrm{ReLU})$, and 253--265 for $(176,\mathrm{ReLU})$ (S, R, and G in Table~\ref{tab:paired}).
+
+\begin{table}[htbp]
+\centering
+\caption{Paired validation macro-F1 differences by initialization seed. Seed 49004 replicates the official initialization.}
+\label{tab:paired}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l *{4}{S[table-format=+1.6]}@{}}
+\toprule
+& \multicolumn{2}{c}{Eight epochs} & \multicolumn{2}{c}{Plateau} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Seed & {$\mathrm{S}-\mathrm{R}$} & {$\mathrm{S}-\mathrm{G}$} & {$\mathrm{S}-\mathrm{R}$} & {$\mathrm{S}-\mathrm{G}$} \\
+\midrule
+49004 & -0.054710 & +0.028427 & +0.000780 & +0.002468 \\
+49014 & -0.056234 & +0.030975 & -0.006069 & +0.004545 \\
+49024 & -0.047481 & +0.031170 & +0.003590 & +0.006003 \\
+49034 & -0.053120 & +0.027350 & +0.002089 & +0.005296 \\
+49044 & -0.050481 & +0.031362 & -0.004187 & +0.003247 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At eight epochs, S--R had mean $-0.052405$, sample SD 0.003480, and 0/0/5 wins/ties/losses. S--G had mean $+0.029857$, SD 0.001842, and 5/0/0. At the plateau, S--R had mean $-0.000759$, SD 0.004163, and 3/0/2. That spread exceeded the official gap of about 0.0008, and the sign changed across seeds. S--G had mean $+0.004312$, SD 0.001451, and 5/0/0. Its spread was smaller than the official gap of about 0.0025. These comparisons vary initialization for fixed pairs on one split.
+
+\subsection{Three-month follow-up}
+Across paired seeds and stratified splits, compare these designs at matched search budgets:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Linear versus log-scale batch-size search, with positive probability for every legal integer.
+\item Plateau-only BO versus a predefined penalized cap-score objective. Record the finite cap score separately from the unknown plateau score and treat time to plateau as right-censored when modeling it.
+\item Raw-fitness versus rank-weighted roulette with the same age-based replacement. Match unique-fit and SGD-update budgets in separate comparisons.
+\end{enumerate}
+
+\section{Reproducibility}
+\label{sec:reproduction}
+
+Run from the staged \texttt{assignment\_4} release on \texttt{mlds-deepdish5}, using CPU Nomad, the instructor's training array, and the pinned environment and shell helpers in the \href{https://github.com/yuxuanliang1/MLDS490-Assignment4\#reproduce-both-parts-on-deepdish5}{full reproduction steps}.
+
+\begin{lstlisting}[language=bash]
+ga controls && ga pilot && ga official
+cp "$test_source" ga_input/test_data.npy && ga test
+bo pilot && bo controls && bo official && bo diagnostics
+supp paired && supp random && supp review && supp cap-audit
+cp "$test_source" bo_input/test_data.npy && bo test
+\end{lstlisting}
+
+Both \texttt{official} stages search and refit before the respective held-out file is copied in for testing. GA \texttt{controls} checks operators, mutation, and F1, and GA \texttt{official} runs label permutation. BO \texttt{controls} checks the driver and synthetic search, and \texttt{diagnostics} tests continuation and the matched GA plateau. The supplemental commands check seed sensitivity, uniform search on digits, trace replay and NaN/Inf handling, and the capped outputs, in that order. The \href{https://github.com/yuxuanliang1/MLDS490-Assignment4/blob/main/assignment_4/bo_results/progress.jsonl}{official BO trial log} records the search outcomes.
+
+\begin{thebibliography}{9}
+
+\bibitem{assignment4}
+MLDS 490. \emph{Assignment 4: AutoML}. Course handout, 2026.
+
+\bibitem{leaf}
+S. Caldas, S. M. K. Duddu, P. Wu, T. Li, J. Kone\v{c}n\'y, H. B. McMahan,
+V. Smith, and A. Talwalkar.
+\emph{LEAF: A Benchmark for Federated Settings}.
+\href{https://arxiv.org/abs/1812.01097}{arXiv:1812.01097}, 2018.
+
+\bibitem{gaSlides}
+D. Klabjan. \emph{Genetic Algorithms}. MLDS 490, Week 11 lecture slides.
+
+\bibitem{boSlides}
+D. Klabjan. \emph{Bayesian Optimization 101}. MLDS 490, Week 11 lecture slides.
+
+\bibitem{bayesopt}
+BayesianOptimization contributors. \emph{BayesianOptimization}, version 3.4.0.
+\href{https://github.com/bayesian-optimization/BayesianOptimization}{Source repository} and
+\href{https://pypi.org/project/bayesian-optimization/3.4.0/}{versioned package release}.
+
+\end{thebibliography}
+
+\end{document}

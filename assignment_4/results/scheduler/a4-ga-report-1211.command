@@ -1,0 +1,1 @@
+nomad job run -detach -var project=/nfs/home/fqu0882/mlds490/assignment4-20261211 -var data=/nfs/home/fqu0882/mlds490/assignment4-20261211/input -var output=/nfs/home/fqu0882/mlds490/assignment4-20261211/results -var device=cpu -var stage=presentation -var uid_gid=1215063748:1215063748 /nfs/home/fqu0882/mlds490/assignment4-20261211/results/scheduler/a4-ga-report-1211.nomad.hcl 

@@ -1,0 +1,19 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:07:45Z
++ hostname
+4e39b22dafdc
++ printf 'Nomad allocation %s\n' 7f8984ed-4708-e828-a4f7-0f15f60ed730
+Nomad allocation 7f8984ed-4708-e828-a4f7-0f15f60ed730
++ uname -a
+Linux 4e39b22dafdc 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run diagnostics
++ /opt/tljh/user/bin/python -u -m part2 diagnostics --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+selected_bo: [16, 'sigmoid'], stop 174 epochs, F1 0.9634895597842885
+slow: [1024, 'sigmoid'], stop 176 epochs, F1 0.8511986173629676
+matched_ga: [176, 'relu'], stop 255 epochs, F1 0.96102128722062
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:08:26Z

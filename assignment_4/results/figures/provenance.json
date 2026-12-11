@@ -1,0 +1,11 @@
+{
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 plots --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "516e45132160",
+    "allocation": "5820eab1-c324-72b5-ba1d-6717df23f1fe",
+    "visible_devices": null,
+    "nvidia_visible_devices": null
+  },
+  "search_sha256": "d82abdb792efaaff00c36025f85f373d5003c67726aecec809db8e1d866c1ea2",
+  "refit_sha256": "3e8de3081c661282e71b025a0c9922935fce9334b56e5f63821be22986eda247"
+}

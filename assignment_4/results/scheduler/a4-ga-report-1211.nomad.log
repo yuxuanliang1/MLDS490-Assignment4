@@ -1,0 +1,31 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:17:50Z
++ hostname
+7e009829c750
++ printf 'Nomad allocation %s\n' 74efd8b8-5bd6-bd9a-8284-e18bb132c87d
+Nomad allocation 74efd8b8-5bd6-bd9a-8284-e18bb132c87d
++ uname -a
+Linux 7e009829c750 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run plots
++ /opt/tljh/user/bin/python -u -m part1 plots --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run report
++ /opt/tljh/user/bin/python -u -m part1 report --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run audit
++ /opt/tljh/user/bin/python -u -m part1 audit --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/nfs/home/fqu0882/mlds490/assignment4-20261211/part1/__main__.py", line 295, in <module>
+    cli()
+  File "/nfs/home/fqu0882/mlds490/assignment4-20261211/part1/__main__.py", line 253, in cli
+    run(args)
+  File "/nfs/home/fqu0882/mlds490/assignment4-20261211/part1/__main__.py", line 260, in run
+    getattr(presentation, args.stage)(args.output)
+  File "/nfs/home/fqu0882/mlds490/assignment4-20261211/part1/presentation.py", line 183, in audit
+    assert pages <= 5
+           ^^^^^^^^^^
+AssertionError

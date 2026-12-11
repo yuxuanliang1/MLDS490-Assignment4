@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part2 audit --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "hostname": "0d649193bea3",
+    "allocation": "b6f04db9-c4e6-bd04-cde2-5aa1d03b8123",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "pages": 8,
+  "winner": {
+    "trial": 9,
+    "pair": [
+      16,
+      "sigmoid"
+    ],
+    "score": 0.9634895597842885,
+    "epochs": 174,
+    "updates": 82824
+  },
+  "test_macro_f1": 0.9286705013575015,
+  "figure_pixels": {
+    "progress": [
+      1752,
+      636
+    ],
+    "surrogate": [
+      1956,
+      756
+    ],
+    "training": [
+      1752,
+      528
+    ]
+  },
+  "prior_verified_allocations": {
+    "1cc54ffa-42ce-e510-e3cf-a9d4f8c43c1a": "mlds-deepdish5",
+    "23c3ce98-a1ac-2ffc-3eea-34881338d690": "mlds-deepdish5",
+    "8abd2847-1185-f16e-17c0-f5c5cd46ccb0": "mlds-deepdish5",
+    "a7585dd7-ffa6-426d-4340-ec0ad95f0f86": "mlds-deepdish5",
+    "ee44fb16-a9c4-e033-a329-899dccaf07dc": "mlds-deepdish5",
+    "7f8984ed-4708-e828-a4f7-0f15f60ed730": "mlds-deepdish5",
+    "83d53dfa-f52b-2690-8ed5-65efeaf62f3e": "mlds-deepdish5"
+  },
+  "ga_artifact_hashes": {
+    "ga_search": "d82abdb792efaaff00c36025f85f373d5003c67726aecec809db8e1d866c1ea2",
+    "ga_test": "45431d9e180eb918459012b0026e30b0fe8349321c2cbfd185fb16d23c500493",
+    "bo_search": "b263206565befc910b5f639c810467889e7422889129d2d55a8dd7d29a3b78fe",
+    "bo_test": "e454c1f9e48c3032da4b348f3657822b138d53c42daee256802dae6c43e135c5"
+  },
+  "verified_stage_commands": {
+    "pilot": "/opt/tljh/user/bin/python -u -m part2 pilot --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "controls": "/opt/tljh/user/bin/python -u -m part2 controls --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "search": "/opt/tljh/user/bin/python -u -m part2 search --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "freeze": "/opt/tljh/user/bin/python -u -m part2 freeze --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "diagnostics": "/opt/tljh/user/bin/python -u -m part2 diagnostics --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "refit": "/opt/tljh/user/bin/python -u -m part2 refit --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "test": "/opt/tljh/user/bin/python -u -m part2 test --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "plots": "/opt/tljh/user/bin/python -u -m part2 plots --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "report": "/opt/tljh/user/bin/python -u -m part2 report --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu"
+  }
+}

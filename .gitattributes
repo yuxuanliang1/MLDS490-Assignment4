@@ -1,0 +1,3 @@
+# Keep generated CSVs and Nomad command records byte-for-byte.
+*.csv whitespace=cr-at-eol
+assignment_4/**/scheduler/*.command whitespace=-blank-at-eol

@@ -1,0 +1,435 @@
+{
+  "plan": {
+    "paired_initialization_seeds": [
+      49004,
+      49014,
+      49024,
+      49034,
+      49044
+    ],
+    "official_seed": 49004,
+    "shuffle_seed": 49005,
+    "pairs": [
+      [
+        16,
+        "sigmoid"
+      ],
+      [
+        16,
+        "relu"
+      ],
+      [
+        176,
+        "relu"
+      ]
+    ],
+    "early_epoch": 8,
+    "random_search_seeds": [
+      49101,
+      49102,
+      49103
+    ],
+    "random_search_unique_budget": 46,
+    "random_prefixes": [
+      12,
+      24,
+      36,
+      46
+    ],
+    "relu_cluster_min": 512,
+    "relu_cluster_max": 524
+  },
+  "anchor": [
+    {
+      "pair": [
+        16,
+        "sigmoid"
+      ],
+      "epoch8_score": 0.8957625010244256,
+      "plateau_score": 0.9634895597842885,
+      "plateau_epoch": 174
+    },
+    {
+      "pair": [
+        16,
+        "relu"
+      ],
+      "epoch8_score": 0.9504720886829118,
+      "plateau_score": 0.9627094536194194,
+      "plateau_epoch": 69
+    },
+    {
+      "pair": [
+        176,
+        "relu"
+      ],
+      "epoch8_score": 0.8673357730026364,
+      "plateau_score": 0.96102128722062,
+      "plateau_epoch": 255
+    }
+  ],
+  "differences": [
+    {
+      "baseline": [
+        16,
+        "relu"
+      ],
+      "objective": "epoch8_score",
+      "differences": [
+        {
+          "seed": 49004,
+          "delta": -0.054709587658486214
+        },
+        {
+          "seed": 49014,
+          "delta": -0.05623429400657054
+        },
+        {
+          "seed": 49024,
+          "delta": -0.04748075014808595
+        },
+        {
+          "seed": 49034,
+          "delta": -0.053120101119476404
+        },
+        {
+          "seed": 49044,
+          "delta": -0.050481162917454525
+        }
+      ],
+      "mean": -0.05240517917001473,
+      "sample_sd": 0.003479776287321629,
+      "wins": 0,
+      "ties": 0,
+      "losses": 5,
+      "unresolved_pairs": 0
+    },
+    {
+      "baseline": [
+        16,
+        "relu"
+      ],
+      "objective": "score",
+      "differences": [
+        {
+          "seed": 49004,
+          "delta": 0.000780106164869121
+        },
+        {
+          "seed": 49014,
+          "delta": -0.006068510846805375
+        },
+        {
+          "seed": 49024,
+          "delta": 0.0035901833958588147
+        },
+        {
+          "seed": 49034,
+          "delta": 0.0020889538586595924
+        },
+        {
+          "seed": 49044,
+          "delta": -0.004187003241977072
+        }
+      ],
+      "mean": -0.0007592541338789838,
+      "sample_sd": 0.004163447985595452,
+      "wins": 3,
+      "ties": 0,
+      "losses": 2,
+      "unresolved_pairs": 0
+    },
+    {
+      "baseline": [
+        176,
+        "relu"
+      ],
+      "objective": "epoch8_score",
+      "differences": [
+        {
+          "seed": 49004,
+          "delta": 0.02842672802178914
+        },
+        {
+          "seed": 49014,
+          "delta": 0.030974600971609756
+        },
+        {
+          "seed": 49024,
+          "delta": 0.03117010963350275
+        },
+        {
+          "seed": 49034,
+          "delta": 0.027350013190732603
+        },
+        {
+          "seed": 49044,
+          "delta": 0.03136163459817387
+        }
+      ],
+      "mean": 0.029856617283161625,
+      "sample_sd": 0.0018417297695711016,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "unresolved_pairs": 0
+    },
+    {
+      "baseline": [
+        176,
+        "relu"
+      ],
+      "objective": "score",
+      "differences": [
+        {
+          "seed": 49004,
+          "delta": 0.00246827256366855
+        },
+        {
+          "seed": 49014,
+          "delta": 0.00454509527633451
+        },
+        {
+          "seed": 49024,
+          "delta": 0.006003464744466669
+        },
+        {
+          "seed": 49034,
+          "delta": 0.005295524688501807
+        },
+        {
+          "seed": 49044,
+          "delta": 0.0032465823690268625
+        }
+      ],
+      "mean": 0.004311787928399679,
+      "sample_sd": 0.0014506164694289172,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0,
+      "unresolved_pairs": 0
+    }
+  ],
+  "direct_ga_protocol": {
+    "batch_size": 16,
+    "activation": "sigmoid",
+    "epochs": [
+      {
+        "epoch": 1,
+        "updates": 476,
+        "mean_loss": 1.6731191103559233,
+        "last_batch_size": 14,
+        "seconds": 0.1439899462275207
+      },
+      {
+        "epoch": 2,
+        "updates": 952,
+        "mean_loss": 0.8223914468823877,
+        "last_batch_size": 14,
+        "seconds": 0.14444890338927507
+      },
+      {
+        "epoch": 3,
+        "updates": 1428,
+        "mean_loss": 0.5873341741980234,
+        "last_batch_size": 14,
+        "seconds": 0.14396099094301462
+      },
+      {
+        "epoch": 4,
+        "updates": 1904,
+        "mean_loss": 0.4947261264200814,
+        "last_batch_size": 14,
+        "seconds": 0.1433398313820362
+      },
+      {
+        "epoch": 5,
+        "updates": 2380,
+        "mean_loss": 0.4431181522626904,
+        "last_batch_size": 14,
+        "seconds": 0.14357737684622407
+      },
+      {
+        "epoch": 6,
+        "updates": 2856,
+        "mean_loss": 0.4074941103559233,
+        "last_batch_size": 14,
+        "seconds": 0.14288969477638602
+      },
+      {
+        "epoch": 7,
+        "updates": 3332,
+        "mean_loss": 0.3822634561436991,
+        "last_batch_size": 14,
+        "seconds": 0.14274779288098216
+      },
+      {
+        "epoch": 8,
+        "updates": 3808,
+        "mean_loss": 0.36230122451241137,
+        "last_batch_size": 14,
+        "seconds": 0.14337982004508376
+      }
+    ],
+    "updates": 3808,
+    "seconds": 1.1485257931053638,
+    "peak_cuda_bytes": null,
+    "validation": {
+      "macro_f1": 0.8957625010244256,
+      "per_class_f1": [
+        0.9178743961352657,
+        0.9321266968325792,
+        0.877906976744186,
+        0.8883495145631068,
+        0.8760806916426513,
+        0.8580441640378549,
+        0.9433962264150944,
+        0.9090909090909091,
+        0.8641304347826086,
+        0.890625
+      ],
+      "confusion_matrix": [
+        [
+          190,
+          2,
+          1,
+          0,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          206,
+          0,
+          2,
+          0,
+          3,
+          0,
+          5,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          151,
+          6,
+          2,
+          1,
+          8,
+          3,
+          5,
+          0
+        ],
+        [
+          1,
+          1,
+          3,
+          183,
+          0,
+          7,
+          1,
+          1,
+          3,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          1,
+          152,
+          0,
+          3,
+          0,
+          5,
+          12
+        ],
+        [
+          9,
+          1,
+          0,
+          8,
+          1,
+          136,
+          3,
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          175,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          185,
+          4,
+          4
+        ],
+        [
+          6,
+          6,
+          1,
+          7,
+          3,
+          3,
+          0,
+          0,
+          159,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          3,
+          1,
+          0,
+          13,
+          1,
+          171
+        ]
+      ],
+      "size": 1903
+    }
+  },
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part2.supplement paired --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results",
+    "hostname": "c69a97e54db3",
+    "allocation": "ee60ac37-97df-4bbf-bc28-6fed1daee0fe",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  }
+}

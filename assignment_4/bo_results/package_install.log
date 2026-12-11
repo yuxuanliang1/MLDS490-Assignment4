@@ -1,0 +1,8 @@
+Collecting bayesian-optimization==3.4.0
+  Downloading bayesian_optimization-3.4.0-py3-none-any.whl.metadata (12 kB)
+Collecting colorama==0.4.6
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Downloading bayesian_optimization-3.4.0-py3-none-any.whl (37 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Installing collected packages: colorama, bayesian-optimization
+Successfully installed bayesian-optimization-3.4.0 colorama-0.4.6

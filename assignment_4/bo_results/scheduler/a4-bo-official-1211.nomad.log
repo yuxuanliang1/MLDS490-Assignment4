@@ -1,0 +1,86 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:03:18Z
++ hostname
+ed736b103421
++ printf 'Nomad allocation %s\n' 1cc54ffa-42ce-e510-e3cf-a9d4f8c43c1a
+Nomad allocation 1cc54ffa-42ce-e510-e3cf-a9d4f8c43c1a
++ uname -a
+Linux ed736b103421 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run freeze
++ /opt/tljh/user/bin/python -u -m part2 freeze --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
++ run search
++ /opt/tljh/user/bin/python -u -m part2 search --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Start trial 01: [16, 'relu'] (initial)
+{"trial": 1, "source": "initial", "pair": [16, "relu"], "epochs": 69, "updates": 32844, "stop_reason": "plateau", "seconds": 9.072106080129743, "score": 0.9627094536194194, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 3.2349489629268646e-06}
+Start trial 02: [96, 'tanh'] (initial)
+{"trial": 2, "source": "initial", "pair": [96, "tanh"], "epochs": 227, "updates": 18160, "stop_reason": "plateau", "seconds": 6.510324989911169, "score": 0.9555888929978595, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 3.344845026731491e-06}
+Start trial 03: [512, 'relu'] (initial)
+{"trial": 3, "source": "initial", "pair": [512, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 6.172697389964014, "score": null, "capped_score": 0.9551546546470162, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 3.095250576734543e-06}
+Start trial 04: [1024, 'sigmoid'] (initial)
+{"trial": 4, "source": "initial", "pair": [1024, "sigmoid"], "epochs": 176, "updates": 1408, "stop_reason": "plateau", "seconds": 2.5905861482024193, "score": 0.8511986173629676, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 4.3460167944431305e-06}
+Start trial 05: [1024, 'tanh'] (initial)
+{"trial": 5, "source": "initial", "pair": [1024, "tanh"], "epochs": 130, "updates": 1040, "stop_reason": "plateau", "seconds": 1.9892730470746756, "score": 0.8987899731522202, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 4.376750439405441e-06}
+Start trial 06: [256, 'sigmoid'] (initial)
+{"trial": 6, "source": "initial", "pair": [256, "sigmoid"], "epochs": 132, "updates": 3960, "stop_reason": "plateau", "seconds": 2.4192761699669063, "score": 0.8971571722515799, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 5.148351192474365e-06}
+Start trial 07: [129, 'relu'] (expected_improvement)
+{"trial": 7, "source": "expected_improvement", "pair": [129, "relu"], "epochs": 190, "updates": 11400, "stop_reason": "plateau", "seconds": 5.479523994028568, "score": 0.8810092014215278, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.011095284949988127}
+Start trial 08: [16, 'tanh'] (expected_improvement)
+{"trial": 8, "source": "expected_improvement", "pair": [16, "tanh"], "epochs": 86, "updates": 40936, "stop_reason": "plateau", "seconds": 16.133502195123583, "score": 0.9609388144227223, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.009487793780863285}
+Start trial 09: [16, 'sigmoid'] (expected_improvement)
+{"trial": 9, "source": "expected_improvement", "pair": [16, "sigmoid"], "epochs": 174, "updates": 82824, "stop_reason": "plateau", "seconds": 30.905831733252853, "score": 0.9634895597842885, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0019892738200724125}
+Start trial 10: [597, 'tanh'] (expected_improvement)
+{"trial": 10, "source": "expected_improvement", "pair": [597, "tanh"], "epochs": 171, "updates": 2223, "stop_reason": "plateau", "seconds": 4.431355332955718, "score": 0.9197333294257861, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0030055083334445953}
+Start trial 11: [674, 'relu'] (expected_improvement)
+{"trial": 11, "source": "expected_improvement", "pair": [674, "relu"], "epochs": 315, "updates": 3780, "stop_reason": "plateau", "seconds": 7.151694918051362, "score": 0.9486379845412104, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.002911387011408806}
+Start trial 12: [626, 'sigmoid'] (expected_improvement)
+{"trial": 12, "source": "expected_improvement", "pair": [626, "sigmoid"], "epochs": 155, "updates": 2015, "stop_reason": "plateau", "seconds": 3.640065378975123, "score": 0.8682493055519332, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.002669935580343008}
+Start trial 13: [812, 'relu'] (expected_improvement)
+{"trial": 13, "source": "expected_improvement", "pair": [812, "relu"], "epochs": 228, "updates": 2280, "stop_reason": "plateau", "seconds": 5.075574304908514, "score": 0.9349925389291271, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.007735442835837603}
+Start trial 14: [517, 'relu'] (expected_improvement)
+{"trial": 14, "source": "expected_improvement", "pair": [517, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 9.239729600027204, "score": null, "capped_score": 0.9551546546470162, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.008705988992005587}
+Start trial 15: [802, 'sigmoid'] (duplicate_fallback)
+Duplicate skipped: [517, 'relu']
+{"trial": 15, "source": "duplicate_fallback", "pair": [802, "sigmoid"], "epochs": 165, "updates": 1650, "stop_reason": "plateau", "seconds": 3.766050221864134, "score": 0.8614144047961559, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0028114370070397854}
+Start trial 16: [520, 'relu'] (expected_improvement)
+{"trial": 16, "source": "expected_improvement", "pair": [520, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 9.317688740324229, "score": null, "capped_score": 0.9551546546470162, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003125167917460203}
+Start trial 17: [519, 'relu'] (expected_improvement)
+{"trial": 17, "source": "expected_improvement", "pair": [519, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 6.34110482595861, "score": null, "capped_score": 0.9551546546470162, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0025363839231431484}
+Start trial 18: [862, 'relu'] (duplicate_fallback)
+Duplicate skipped: [519, 'relu']
+{"trial": 18, "source": "duplicate_fallback", "pair": [862, "relu"], "epochs": 200, "updates": 1800, "stop_reason": "plateau", "seconds": 4.0326850628480315, "score": 0.9288196614353954, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.010129885282367468}
+Start trial 19: [132, 'sigmoid'] (duplicate_fallback)
+Duplicate skipped: [520, 'relu']
+{"trial": 19, "source": "duplicate_fallback", "pair": [132, "sigmoid"], "epochs": 324, "updates": 18792, "stop_reason": "plateau", "seconds": 13.630781118292361, "score": 0.9430981223702751, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0027647269889712334}
+Start trial 20: [523, 'relu'] (expected_improvement)
+{"trial": 20, "source": "expected_improvement", "pair": [523, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 9.135786123108119, "score": null, "capped_score": 0.9551347809046173, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0030633551068603992}
+Start trial 21: [937, 'tanh'] (duplicate_fallback)
+Duplicate skipped: [523, 'relu']
+{"trial": 21, "source": "duplicate_fallback", "pair": [937, "tanh"], "epochs": 131, "updates": 1179, "stop_reason": "plateau", "seconds": 3.077981081325561, "score": 0.9021504070836773, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003022262826561928}
+Start trial 22: [524, 'relu'] (expected_improvement)
+{"trial": 22, "source": "expected_improvement", "pair": [524, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 8.826610140036792, "score": null, "capped_score": 0.9551347809046173, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0032432549633085728}
++ run refit
++ /opt/tljh/user/bin/python -u -m part2 refit --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+{"epoch": 1, "updates": 595, "mean_loss": 1.5350825742749816, "last_batch_size": 13, "training_macro_f1": 0.779352704288917, "seconds": 0.19040434202179313}
+{"epoch": 2, "updates": 1190, "mean_loss": 0.7080897998318798, "last_batch_size": 13, "training_macro_f1": 0.8433954043566985, "seconds": 0.18842280888929963}
+{"epoch": 3, "updates": 1785, "mean_loss": 0.5240110521796522, "last_batch_size": 13, "training_macro_f1": 0.867854990329825, "seconds": 0.18903778167441487}
+{"epoch": 4, "updates": 2380, "mean_loss": 0.44816055931162657, "last_batch_size": 13, "training_macro_f1": 0.8821949702609146, "seconds": 0.1898620380088687}
+{"epoch": 5, "updates": 2975, "mean_loss": 0.40415370500650155, "last_batch_size": 13, "training_macro_f1": 0.8953248499701582, "seconds": 0.1801502606831491}
+{"epoch": 6, "updates": 3570, "mean_loss": 0.3738076435588946, "last_batch_size": 13, "training_macro_f1": 0.8988800863632621, "seconds": 0.18598890816792846}
+{"epoch": 7, "updates": 4165, "mean_loss": 0.3529788337235342, "last_batch_size": 13, "training_macro_f1": 0.9053376599360152, "seconds": 0.18584909895434976}
+{"epoch": 8, "updates": 4760, "mean_loss": 0.33449895068528684, "last_batch_size": 13, "training_macro_f1": 0.9118007379723473, "seconds": 0.18871844187378883}
+{"epoch": 9, "updates": 5355, "mean_loss": 0.31891735574334085, "last_batch_size": 13, "training_macro_f1": 0.9151513418292432, "seconds": 0.18114661518484354}
+{"epoch": 10, "updates": 5950, "mean_loss": 0.3048214605278712, "last_batch_size": 13, "training_macro_f1": 0.9175725222431712, "seconds": 0.18945041997358203}
+{"epoch": 11, "updates": 6545, "mean_loss": 0.2929281154775665, "last_batch_size": 13, "training_macro_f1": 0.919805257384444, "seconds": 0.18505654996261}
+{"epoch": 12, "updates": 7140, "mean_loss": 0.28185182190422403, "last_batch_size": 13, "training_macro_f1": 0.9222524219703736, "seconds": 0.1890509300865233}
+{"epoch": 13, "updates": 7735, "mean_loss": 0.2708524620005648, "last_batch_size": 13, "training_macro_f1": 0.9269260482714353, "seconds": 0.16484434995800257}
+{"epoch": 14, "updates": 8330, "mean_loss": 0.2615757339251471, "last_batch_size": 13, "training_macro_f1": 0.929310055854689, "seconds": 0.1888489187695086}
+{"epoch": 15, "updates": 8925, "mean_loss": 0.2520039694592571, "last_batch_size": 13, "training_macro_f1": 0.9323317818093002, "seconds": 0.18926560413092375}
+{"epoch": 16, "updates": 9520, "mean_loss": 0.24292120453037985, "last_batch_size": 13, "training_macro_f1": 0.935519929680398, "seconds": 0.18714456213638186}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:06:25Z

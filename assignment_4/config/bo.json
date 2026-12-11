@@ -1,0 +1,29 @@
+{
+  "package_version": "3.4.0",
+  "search": {
+    "budget": 22,
+    "seed": 49002,
+    "initial": [[16, "relu"], [96, "tanh"], [512, "relu"], [1024, "sigmoid"], [1024, "tanh"], [256, "sigmoid"]],
+    "xi": 0.01,
+    "length_scales": [160.0, 1.0, 1.0, 1.0],
+    "diagonal_alpha": 0.00001,
+    "acquisition_samples": 4096
+  },
+  "stopping": {
+    "minimum_epochs": 32,
+    "window": 8,
+    "relative_tolerance": 0.025,
+    "absolute_tolerance": 0.0015,
+    "patience": 5,
+    "initial_cap": 96,
+    "hard_cap": 384
+  },
+  "pilot": [[16, "relu"], [96, "tanh"], [1024, "sigmoid"]],
+  "validation": {
+    "objective_seeds": [910, 911, 912, 913, 914, 915, 916, 917],
+    "slow": [1024, "sigmoid"],
+    "continuation_epochs": 48,
+    "material_f1_change": 0.005,
+    "material_loss_relative_change": 0.10
+  }
+}

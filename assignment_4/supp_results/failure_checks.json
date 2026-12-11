@@ -1,0 +1,308 @@
+{
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part2.supplement review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results",
+    "hostname": "fceb67142e98",
+    "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "injected_pair": [
+    16,
+    "relu"
+  ],
+  "fitting_rows": 32,
+  "validation_rows": 64,
+  "trials": [
+    {
+      "stage": "training_loss",
+      "injected_value": "NaN",
+      "ga_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "status": "failed_nonfinite",
+        "failure": {
+          "stage": "training_loss",
+          "epoch": 1,
+          "updates": 2,
+          "message": "Non-finite value during training_loss, epoch=1, updates=2"
+        },
+        "execution": {
+          "command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results",
+          "hostname": "fceb67142e98",
+          "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135",
+          "visible_devices": null,
+          "nvidia_visible_devices": null
+        }
+      },
+      "ga_selected": null,
+      "bo_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "trial": 1,
+        "source": "initial",
+        "fit_starts": 1,
+        "proposal_seconds": 3.1748786568641663e-06,
+        "score": null,
+        "capped_score": null,
+        "converged": false,
+        "stop_reason": "failed_nonfinite",
+        "epochs": 1,
+        "updates": 2,
+        "seconds": 0.0015579150058329105,
+        "failure": {
+          "stage": "training_loss",
+          "epoch": 1,
+          "updates": 2,
+          "message": "Non-finite value during training_loss, epoch=1, updates=2"
+        },
+        "running_best": null
+      },
+      "bo_registered": [
+        {
+          "pair": [
+            64,
+            "sigmoid"
+          ],
+          "score": 0.0
+        }
+      ],
+      "bo_winner": {
+        "trial": 2,
+        "pair": [
+          64,
+          "sigmoid"
+        ],
+        "score": 0.0,
+        "epochs": 0,
+        "updates": 0
+      }
+    },
+    {
+      "stage": "evaluation_logits",
+      "injected_value": "Inf",
+      "ga_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "status": "failed_nonfinite",
+        "failure": {
+          "stage": "evaluation_logits",
+          "epoch": 8,
+          "updates": 16,
+          "message": "Non-finite value during evaluation_logits, epoch=8, updates=16"
+        },
+        "execution": {
+          "command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results",
+          "hostname": "fceb67142e98",
+          "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135",
+          "visible_devices": null,
+          "nvidia_visible_devices": null
+        }
+      },
+      "ga_selected": null,
+      "bo_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "trial": 1,
+        "source": "initial",
+        "fit_starts": 1,
+        "proposal_seconds": 1.6316771507263184e-06,
+        "score": null,
+        "capped_score": null,
+        "converged": false,
+        "stop_reason": "failed_nonfinite",
+        "epochs": 2,
+        "updates": 4,
+        "seconds": 0.0024237139150500298,
+        "failure": {
+          "stage": "evaluation_logits",
+          "epoch": 2,
+          "updates": 4,
+          "message": "Non-finite value during evaluation_logits, epoch=2, updates=4"
+        },
+        "running_best": null
+      },
+      "bo_registered": [
+        {
+          "pair": [
+            64,
+            "sigmoid"
+          ],
+          "score": 0.0
+        }
+      ],
+      "bo_winner": {
+        "trial": 2,
+        "pair": [
+          64,
+          "sigmoid"
+        ],
+        "score": 0.0,
+        "epochs": 0,
+        "updates": 0
+      }
+    },
+    {
+      "stage": "objective_score",
+      "injected_value": "NaN",
+      "ga_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "status": "failed_nonfinite",
+        "failure": {
+          "stage": "objective_score",
+          "epoch": 8,
+          "updates": 16,
+          "message": "Non-finite value during objective_score, epoch=8, updates=16"
+        },
+        "execution": {
+          "command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results",
+          "hostname": "fceb67142e98",
+          "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135",
+          "visible_devices": null,
+          "nvidia_visible_devices": null
+        }
+      },
+      "ga_selected": null,
+      "bo_failure": {
+        "pair": [
+          16,
+          "relu"
+        ],
+        "trial": 1,
+        "source": "initial",
+        "fit_starts": 1,
+        "proposal_seconds": 1.7820857465267181e-06,
+        "score": null,
+        "capped_score": null,
+        "converged": false,
+        "stop_reason": "failed_nonfinite",
+        "epochs": 2,
+        "updates": 4,
+        "seconds": 2.580927684903145e-05,
+        "failure": {
+          "stage": "objective_score",
+          "epoch": 2,
+          "updates": 4,
+          "message": "Non-finite value during objective_score, epoch=2, updates=4"
+        },
+        "running_best": null
+      },
+      "bo_registered": [
+        {
+          "pair": [
+            64,
+            "sigmoid"
+          ],
+          "score": 0.0
+        }
+      ],
+      "bo_winner": {
+        "trial": 2,
+        "pair": [
+          64,
+          "sigmoid"
+        ],
+        "score": 0.0,
+        "epochs": 0,
+        "updates": 0
+      }
+    }
+  ],
+  "ga_valid_zero_control": {
+    "history": [
+      {
+        "generation": 0,
+        "mean_fitness": 0.125,
+        "max_fitness": 0.25,
+        "winner_id": 1,
+        "historical_best_id": 1,
+        "evicted_ids": [],
+        "unique_evaluated": 2,
+        "population": [
+          {
+            "id": 0,
+            "batch_size": 16,
+            "activation": "relu",
+            "fitness": 0.0,
+            "birth": 0,
+            "parents": null,
+            "age": 0
+          },
+          {
+            "id": 1,
+            "batch_size": 64,
+            "activation": "sigmoid",
+            "fitness": 0.25,
+            "birth": 0,
+            "parents": null,
+            "age": 0
+          }
+        ]
+      }
+    ],
+    "final_winner": {
+      "id": 1,
+      "batch_size": 64,
+      "activation": "sigmoid",
+      "fitness": 0.25,
+      "birth": 0,
+      "parents": null,
+      "age": 0
+    },
+    "historical_best": {
+      "id": 1,
+      "batch_size": 64,
+      "activation": "sigmoid",
+      "fitness": 0.25,
+      "birth": 0,
+      "parents": null,
+      "age": 0
+    },
+    "individuals": [
+      {
+        "id": 0,
+        "batch_size": 16,
+        "activation": "relu",
+        "fitness": 0.0,
+        "birth": 0,
+        "parents": null
+      },
+      {
+        "id": 1,
+        "batch_size": 64,
+        "activation": "sigmoid",
+        "fitness": 0.25,
+        "birth": 0,
+        "parents": null
+      }
+    ]
+  },
+  "prediction_array_check": {
+    "stage": "predictions",
+    "epoch": null,
+    "updates": null,
+    "message": "Non-finite value during predictions, epoch=None, updates=None"
+  }
+}

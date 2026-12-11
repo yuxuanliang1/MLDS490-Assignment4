@@ -1,0 +1,119 @@
+{
+  "config": {
+    "package_version": "3.4.0",
+    "search": {
+      "budget": 22,
+      "seed": 49002,
+      "initial": [
+        [
+          16,
+          "relu"
+        ],
+        [
+          96,
+          "tanh"
+        ],
+        [
+          512,
+          "relu"
+        ],
+        [
+          1024,
+          "sigmoid"
+        ],
+        [
+          1024,
+          "tanh"
+        ],
+        [
+          256,
+          "sigmoid"
+        ]
+      ],
+      "xi": 0.01,
+      "length_scales": [
+        160.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "diagonal_alpha": 1e-05,
+      "acquisition_samples": 4096
+    },
+    "stopping": {
+      "minimum_epochs": 32,
+      "window": 8,
+      "relative_tolerance": 0.025,
+      "absolute_tolerance": 0.0015,
+      "patience": 5,
+      "initial_cap": 96,
+      "hard_cap": 384
+    },
+    "pilot": [
+      [
+        16,
+        "relu"
+      ],
+      [
+        96,
+        "tanh"
+      ],
+      [
+        1024,
+        "sigmoid"
+      ]
+    ],
+    "validation": {
+      "objective_seeds": [
+        910,
+        911,
+        912,
+        913,
+        914,
+        915,
+        916,
+        917
+      ],
+      "slow": [
+        1024,
+        "sigmoid"
+      ],
+      "continuation_epochs": 48,
+      "material_f1_change": 0.005,
+      "material_loss_relative_change": 0.1
+    }
+  },
+  "training": {
+    "epochs": 8,
+    "seed": 49004,
+    "hidden": 64,
+    "learning_rate": 0.1,
+    "eval_batch": 2048
+  },
+  "refit_epochs": 16,
+  "pilot_sha256": "cbff56bc5f06ca160bfaaeb8e2b6a79b75c264368509c8474da0c9eb76da00bf",
+  "split_sha256": "aef0df9b7aabf9761a6433cf473af27dbceaa2fc624b22ca3018bf419730d4bd",
+  "device": "cpu",
+  "worst_pilot_projection_seconds": 291.72137773316354,
+  "decision": "Keep the proposed plateau and BO settings if all pilot pairs converge and the slowest pilot fit times the unique-fit budget projects to at most 45 minutes.",
+  "frozen_at_utc": "2026-12-11T07:03:20.448867+00:00",
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 freeze --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "hostname": "ed736b103421",
+    "allocation": "1cc54ffa-42ce-e510-e3cf-a9d4f8c43c1a",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  }
+}

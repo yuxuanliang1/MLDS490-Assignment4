@@ -1,0 +1,231 @@
+{
+  "candidate": {
+    "batch_size": 894,
+    "activation": "sigmoid",
+    "epochs": [
+      {
+        "epoch": 1,
+        "updates": 9,
+        "mean_loss": 2.320461536725112,
+        "last_batch_size": 462,
+        "seconds": 0.01511539937928319
+      },
+      {
+        "epoch": 2,
+        "updates": 18,
+        "mean_loss": 2.266329653844891,
+        "last_batch_size": 462,
+        "seconds": 0.014703521970659494
+      },
+      {
+        "epoch": 3,
+        "updates": 27,
+        "mean_loss": 2.2414641203703702,
+        "last_batch_size": 462,
+        "seconds": 0.01476752758026123
+      },
+      {
+        "epoch": 4,
+        "updates": 36,
+        "mean_loss": 2.2185966024757025,
+        "last_batch_size": 462,
+        "seconds": 0.014598582871258259
+      },
+      {
+        "epoch": 5,
+        "updates": 45,
+        "mean_loss": 2.19485769429669,
+        "last_batch_size": 462,
+        "seconds": 0.014892375096678734
+      },
+      {
+        "epoch": 6,
+        "updates": 54,
+        "mean_loss": 2.1711516203703702,
+        "last_batch_size": 462,
+        "seconds": 0.014762890990823507
+      },
+      {
+        "epoch": 7,
+        "updates": 63,
+        "mean_loss": 2.147502365092264,
+        "last_batch_size": 462,
+        "seconds": 0.01464994065463543
+      },
+      {
+        "epoch": 8,
+        "updates": 72,
+        "mean_loss": 2.123517071759259,
+        "last_batch_size": 462,
+        "seconds": 0.014735240023583174
+      }
+    ],
+    "updates": 72,
+    "seconds": 0.1183965471573174,
+    "peak_cuda_bytes": null,
+    "validation": {
+      "macro_f1": 0.42967251959616004,
+      "per_class_f1": [
+        0.603415559772296,
+        0.5263157894736842,
+        0.273972602739726,
+        0.5340136054421769,
+        0.2679425837320574,
+        0.024096385542168676,
+        0.7251461988304093,
+        0.6,
+        0.23788546255506607,
+        0.5039370078740157
+      ],
+      "confusion_matrix": [
+        [
+          159,
+          22,
+          0,
+          16,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          215,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          36,
+          68,
+          30,
+          12,
+          0,
+          0,
+          21,
+          11,
+          1,
+          2
+        ],
+        [
+          8,
+          30,
+          0,
+          157,
+          0,
+          0,
+          0,
+          7,
+          0,
+          1
+        ],
+        [
+          43,
+          39,
+          1,
+          22,
+          28,
+          0,
+          1,
+          0,
+          2,
+          43
+        ],
+        [
+          39,
+          36,
+          0,
+          68,
+          1,
+          2,
+          8,
+          0,
+          9,
+          1
+        ],
+        [
+          15,
+          34,
+          6,
+          2,
+          0,
+          0,
+          124,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          52,
+          0,
+          19,
+          0,
+          0,
+          0,
+          99,
+          1,
+          15
+        ],
+        [
+          11,
+          75,
+          1,
+          32,
+          1,
+          0,
+          4,
+          5,
+          27,
+          30
+        ],
+        [
+          0,
+          27,
+          0,
+          57,
+          0,
+          0,
+          2,
+          8,
+          1,
+          96
+        ]
+      ],
+      "size": 1903
+    }
+  },
+  "signature": {
+    "split_sha256": "aef0df9b7aabf9761a6433cf473af27dbceaa2fc624b22ca3018bf419730d4bd",
+    "protocol": {
+      "epochs": 8,
+      "seed": 49004,
+      "hidden": 64,
+      "learning_rate": 0.1,
+      "eval_batch": 2048
+    },
+    "model_source_sha256": "012940610fc553a7530e0b56f9e081a0c2c198d94652b4cded2bdf49b11ab170",
+    "data_source_sha256": "f7934128a130388d0e5ca0e1470a73c230d0f9f73401b58d1a74ed3eda57c79f",
+    "runtime": {
+      "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.5.3",
+      "device": "cpu",
+      "gpu": null
+    }
+  },
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 search --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "21f6fd7e720a",
+    "allocation": "54ed53d4-6246-d167-bb03-f29b81e6d96b",
+    "visible_devices": null,
+    "nvidia_visible_devices": null
+  }
+}

@@ -1,0 +1,461 @@
+{
+    "AllocModifyIndex": 585552,
+    "AllocatedResources": {
+        "Shared": {
+            "DiskMB": 300,
+            "Networks": null,
+            "Ports": null
+        },
+        "Tasks": {
+            "pipeline": {
+                "Cpu": {
+                    "CpuShares": 3500
+                },
+                "Devices": null,
+                "Memory": {
+                    "MemoryMB": 4096,
+                    "MemoryMaxMB": 0
+                },
+                "Networks": null
+            }
+        }
+    },
+    "ClientDescription": "All tasks have completed",
+    "ClientStatus": "complete",
+    "CreateIndex": 585552,
+    "CreateTime": 1796969412777985842,
+    "DeploymentID": "",
+    "DeploymentStatus": null,
+    "DesiredDescription": "",
+    "DesiredStatus": "run",
+    "DesiredTransition": {
+        "ForceReschedule": null,
+        "Migrate": null,
+        "MigrateDisablePlacement": null,
+        "NoShutdownDelay": null,
+        "Reschedule": null
+    },
+    "EvalID": "8d3dc467-9daf-88d1-ef9c-267040737b65",
+    "FollowupEvalID": "",
+    "ID": "9ba0e41d-308d-5884-cfd0-3f4fd2a20fdb",
+    "Job": {
+        "Affinities": null,
+        "AllAtOnce": false,
+        "Constraints": [
+            {
+                "LTarget": "${node.unique.name}",
+                "Operand": "=",
+                "RTarget": "mlds-deepdish5"
+            }
+        ],
+        "ConsulNamespace": "",
+        "CreateIndex": 585551,
+        "Datacenters": [
+            "dc1"
+        ],
+        "DispatchIdempotencyToken": "",
+        "Dispatched": false,
+        "ID": "a4-ga-controls-1211",
+        "JobModifyIndex": 585551,
+        "Meta": null,
+        "Migrate": null,
+        "ModifyIndex": 585551,
+        "Multiregion": null,
+        "Name": "a4-ga-controls-1211",
+        "Namespace": "default",
+        "NodePool": "default",
+        "NomadTokenID": "",
+        "ParameterizedJob": null,
+        "ParentID": "",
+        "Payload": null,
+        "Periodic": null,
+        "Priority": 50,
+        "Region": "global",
+        "Reschedule": null,
+        "Spreads": null,
+        "Stable": false,
+        "Status": "pending",
+        "StatusDescription": "",
+        "Stop": false,
+        "SubmitTime": 1796969412746520456,
+        "TaskGroups": [
+            {
+                "Affinities": null,
+                "Constraints": null,
+                "Consul": null,
+                "Count": 1,
+                "Disconnect": null,
+                "EphemeralDisk": {
+                    "Migrate": false,
+                    "SizeMB": 300,
+                    "Sticky": false
+                },
+                "MaxClientDisconnect": null,
+                "MaxRunDuration": null,
+                "Meta": null,
+                "Migrate": null,
+                "Name": "part1",
+                "Networks": null,
+                "PreventRescheduleOnLost": false,
+                "ReschedulePolicy": {
+                    "Attempts": 0,
+                    "Delay": 5000000000,
+                    "DelayFunction": "constant",
+                    "Interval": 86400000000000,
+                    "MaxDelay": 0,
+                    "Unlimited": false
+                },
+                "RestartPolicy": {
+                    "Attempts": 0,
+                    "Delay": 15000000000,
+                    "Interval": 86400000000000,
+                    "Mode": "fail",
+                    "RenderTemplates": false
+                },
+                "Scaling": null,
+                "Services": null,
+                "ShutdownDelay": null,
+                "Spreads": null,
+                "StopAfterClientDisconnect": null,
+                "Tasks": [
+                    {
+                        "Actions": null,
+                        "Affinities": null,
+                        "Artifacts": null,
+                        "Config": {
+                            "args": [
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211/cluster/run.sh",
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211",
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211/input",
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211/results",
+                                "cpu",
+                                "controls"
+                            ],
+                            "command": "/bin/bash",
+                            "image": "debian:trixie-slim",
+                            "volumes": [
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211:/nfs/home/fqu0882/mlds490/assignment4-20261211:ro",
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211/input:/nfs/home/fqu0882/mlds490/assignment4-20261211/input:ro",
+                                "/nfs/home/fqu0882/mlds490/assignment4-20261211/results:/nfs/home/fqu0882/mlds490/assignment4-20261211/results",
+                                "/opt/tljh/user:/opt/tljh/user:ro"
+                            ]
+                        },
+                        "Constraints": null,
+                        "Consul": null,
+                        "DispatchPayload": null,
+                        "Driver": "docker",
+                        "Env": null,
+                        "Identities": null,
+                        "Identity": {
+                            "Audience": [
+                                "nomadproject.io"
+                            ],
+                            "ChangeMode": "",
+                            "ChangeSignal": "",
+                            "Env": false,
+                            "ExtraClaims": null,
+                            "File": false,
+                            "Filepath": "",
+                            "Name": "default",
+                            "ServiceName": "",
+                            "TTL": 0
+                        },
+                        "KillSignal": "",
+                        "KillTimeout": 5000000000,
+                        "Kind": "",
+                        "Leader": false,
+                        "Lifecycle": null,
+                        "LogConfig": {
+                            "Disabled": false,
+                            "Enabled": null,
+                            "MaxFileSizeMB": 10,
+                            "MaxFiles": 10
+                        },
+                        "Meta": null,
+                        "Name": "pipeline",
+                        "Resources": {
+                            "CPU": 3500,
+                            "Cores": 0,
+                            "Devices": null,
+                            "DiskMB": 0,
+                            "IOPS": 0,
+                            "MemoryMB": 4096,
+                            "MemoryMaxMB": 0,
+                            "NUMA": null,
+                            "Networks": null,
+                            "SecretsMB": 0
+                        },
+                        "RestartPolicy": {
+                            "Attempts": 0,
+                            "Delay": 15000000000,
+                            "Interval": 86400000000000,
+                            "Mode": "fail",
+                            "RenderTemplates": false
+                        },
+                        "ScalingPolicies": null,
+                        "Schedule": null,
+                        "Secrets": null,
+                        "Services": null,
+                        "ShutdownDelay": 0,
+                        "Templates": null,
+                        "User": "1215063748:1215063748",
+                        "Vault": null,
+                        "VolumeMounts": null
+                    }
+                ],
+                "Update": null,
+                "Volumes": null
+            }
+        ],
+        "Type": "batch",
+        "UI": null,
+        "Update": {
+            "AutoPromote": false,
+            "AutoRevert": false,
+            "Canary": 0,
+            "HealthCheck": "",
+            "HealthyDeadline": 0,
+            "MaxParallel": 0,
+            "MinHealthyTime": 0,
+            "ProgressDeadline": 0,
+            "Stagger": 0
+        },
+        "VaultNamespace": "",
+        "Version": 0,
+        "VersionTag": null
+    },
+    "JobID": "a4-ga-controls-1211",
+    "Metrics": {
+        "AllocationTime": 87205,
+        "ClassExhausted": null,
+        "ClassFiltered": null,
+        "CoalescedFailures": 0,
+        "ConstraintFiltered": {
+            "${node.unique.name} = mlds-deepdish5": 5
+        },
+        "DimensionExhausted": null,
+        "NodePool": "default",
+        "NodesAvailable": {
+            "dc1": 6
+        },
+        "NodesEvaluated": 6,
+        "NodesExhausted": 0,
+        "NodesFiltered": 5,
+        "NodesInPool": 6,
+        "QuotaExhausted": null,
+        "ResourcesExhausted": null,
+        "ScoreMetaData": [
+            {
+                "NodeID": "6e06dbf6-ef24-07a1-3b46-6b31417a363f",
+                "NormScore": 0.9185053741027959,
+                "Scores": {
+                    "node-affinity": 0.0,
+                    "binpack": 0.9185053741027959,
+                    "job-anti-affinity": 0.0,
+                    "node-reschedule-penalty": 0.0
+                }
+            }
+        ],
+        "Scores": null
+    },
+    "ModifyIndex": 585556,
+    "ModifyTime": 1796969416494855482,
+    "Name": "a4-ga-controls-1211.part1[0]",
+    "Namespace": "default",
+    "NetworkStatus": {
+        "Address": "",
+        "AddressIPv6": "",
+        "DNS": null,
+        "InterfaceName": ""
+    },
+    "NextAllocation": "",
+    "NodeID": "6e06dbf6-ef24-07a1-3b46-6b31417a363f",
+    "NodeName": "mlds-deepdish5",
+    "PreemptedAllocations": null,
+    "PreemptedByAllocation": "",
+    "PreviousAllocation": "",
+    "RescheduleTracker": null,
+    "Resources": {
+        "CPU": 3500,
+        "Cores": 0,
+        "Devices": null,
+        "DiskMB": 300,
+        "IOPS": 0,
+        "MemoryMB": 4096,
+        "MemoryMaxMB": 4096,
+        "NUMA": null,
+        "Networks": null,
+        "SecretsMB": 0
+    },
+    "Services": null,
+    "TaskGroup": "part1",
+    "TaskResources": {
+        "pipeline": {
+            "CPU": 3500,
+            "Cores": 0,
+            "Devices": null,
+            "DiskMB": 0,
+            "IOPS": 0,
+            "MemoryMB": 4096,
+            "MemoryMaxMB": 0,
+            "NUMA": null,
+            "Networks": null,
+            "SecretsMB": 0
+        }
+    },
+    "TaskStates": {
+        "pipeline": {
+            "Events": [
+                {
+                    "Details": {},
+                    "DiskLimit": 0,
+                    "DiskSize": 0,
+                    "DisplayMessage": "Task received by client",
+                    "DownloadError": "",
+                    "DriverError": "",
+                    "DriverMessage": "",
+                    "ExitCode": 0,
+                    "FailedSibling": "",
+                    "FailsTask": false,
+                    "GenericSource": "",
+                    "KillError": "",
+                    "KillReason": "",
+                    "KillTimeout": 0,
+                    "Message": "",
+                    "RestartReason": "",
+                    "SetupError": "",
+                    "Signal": 0,
+                    "StartDelay": 0,
+                    "TaskSignal": "",
+                    "TaskSignalReason": "",
+                    "Time": 1796969412806551759,
+                    "Type": "Received",
+                    "ValidationError": "",
+                    "VaultError": ""
+                },
+                {
+                    "Details": {
+                        "message": "Building Task Directory"
+                    },
+                    "DiskLimit": 0,
+                    "DiskSize": 0,
+                    "DisplayMessage": "Building Task Directory",
+                    "DownloadError": "",
+                    "DriverError": "",
+                    "DriverMessage": "",
+                    "ExitCode": 0,
+                    "FailedSibling": "",
+                    "FailsTask": false,
+                    "GenericSource": "",
+                    "KillError": "",
+                    "KillReason": "",
+                    "KillTimeout": 0,
+                    "Message": "Building Task Directory",
+                    "RestartReason": "",
+                    "SetupError": "",
+                    "Signal": 0,
+                    "StartDelay": 0,
+                    "TaskSignal": "",
+                    "TaskSignalReason": "",
+                    "Time": 1796969412814880545,
+                    "Type": "Task Setup",
+                    "ValidationError": "",
+                    "VaultError": ""
+                },
+                {
+                    "Details": {
+                        "image": "debian:trixie-slim"
+                    },
+                    "DiskLimit": 0,
+                    "DiskSize": 0,
+                    "DisplayMessage": "Downloading image",
+                    "DownloadError": "",
+                    "DriverError": "",
+                    "DriverMessage": "Downloading image",
+                    "ExitCode": 0,
+                    "FailedSibling": "",
+                    "FailsTask": false,
+                    "GenericSource": "",
+                    "KillError": "",
+                    "KillReason": "",
+                    "KillTimeout": 0,
+                    "Message": "",
+                    "RestartReason": "",
+                    "SetupError": "",
+                    "Signal": 0,
+                    "StartDelay": 0,
+                    "TaskSignal": "",
+                    "TaskSignalReason": "",
+                    "Time": 1796969412867963099,
+                    "Type": "Driver",
+                    "ValidationError": "",
+                    "VaultError": ""
+                },
+                {
+                    "Details": {},
+                    "DiskLimit": 0,
+                    "DiskSize": 0,
+                    "DisplayMessage": "Task started by client",
+                    "DownloadError": "",
+                    "DriverError": "",
+                    "DriverMessage": "",
+                    "ExitCode": 0,
+                    "FailedSibling": "",
+                    "FailsTask": false,
+                    "GenericSource": "",
+                    "KillError": "",
+                    "KillReason": "",
+                    "KillTimeout": 0,
+                    "Message": "",
+                    "RestartReason": "",
+                    "SetupError": "",
+                    "Signal": 0,
+                    "StartDelay": 0,
+                    "TaskSignal": "",
+                    "TaskSignalReason": "",
+                    "Time": 1796969413832541718,
+                    "Type": "Started",
+                    "ValidationError": "",
+                    "VaultError": ""
+                },
+                {
+                    "Details": {
+                        "oom_killed": "false",
+                        "exit_code": "0",
+                        "signal": "0"
+                    },
+                    "DiskLimit": 0,
+                    "DiskSize": 0,
+                    "DisplayMessage": "Exit Code: 0",
+                    "DownloadError": "",
+                    "DriverError": "",
+                    "DriverMessage": "",
+                    "ExitCode": 0,
+                    "FailedSibling": "",
+                    "FailsTask": false,
+                    "GenericSource": "",
+                    "KillError": "",
+                    "KillReason": "",
+                    "KillTimeout": 0,
+                    "Message": "",
+                    "RestartReason": "",
+                    "SetupError": "",
+                    "Signal": 0,
+                    "StartDelay": 0,
+                    "TaskSignal": "",
+                    "TaskSignalReason": "",
+                    "Time": 1796969416446793520,
+                    "Type": "Terminated",
+                    "ValidationError": "",
+                    "VaultError": ""
+                }
+            ],
+            "Failed": false,
+            "FinishedAt": "2026-12-11T06:10:16.464595026Z",
+            "LastRestart": null,
+            "Restarts": 0,
+            "StartedAt": "2026-12-11T06:10:13.832568127Z",
+            "State": "dead"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "split_seed": 490,
+  "ga": {"seed": 49001, "population_size": 12, "offspring": 4, "generations": 12, "batch_mutation": 0.35, "activation_mutation": 0.25},
+  "candidate": {"epochs": 8, "seed": 49004, "hidden": 64, "learning_rate": 0.10, "eval_batch": 2048},
+  "refit_epochs": 16
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.npy
+*.pt
+results/.matplotlib/
+results/.stage.lock
+results/deps/
+bo_results/.matplotlib/
+bo_results/.*.lock
+bo_results/deps/
+
+# Submitted checkpoints for the documented held-out evaluations
+!results/final_weights.pt
+!bo_results/final_weights.pt

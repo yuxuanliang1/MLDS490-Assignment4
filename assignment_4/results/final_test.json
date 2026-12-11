@@ -1,0 +1,205 @@
+{
+  "metrics": {
+    "macro_f1": 0.9092310356451024,
+    "per_class_f1": [
+      0.9411764705882353,
+      0.9224137931034483,
+      0.9152542372881356,
+      0.9038461538461539,
+      0.8947368421052632,
+      0.8654970760233918,
+      0.9389671361502347,
+      0.9152542372881356,
+      0.8909090909090909,
+      0.9042553191489362
+    ],
+    "confusion_matrix": [
+      [
+        96,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        107,
+        1,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        108,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        94,
+        0,
+        2,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        85,
+        2,
+        1,
+        1,
+        3,
+        5
+      ],
+      [
+        0,
+        0,
+        1,
+        5,
+        0,
+        74,
+        3,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        100,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        108,
+        0,
+        2
+      ],
+      [
+        2,
+        3,
+        2,
+        1,
+        0,
+        7,
+        1,
+        0,
+        98,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        7,
+        0,
+        85
+      ]
+    ],
+    "size": 1049
+  },
+  "dataset": {
+    "images": {
+      "shape": [
+        1049,
+        28,
+        28
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "labels": {
+      "shape": [
+        1049
+      ],
+      "dtype": "int32",
+      "min": 0,
+      "max": 9
+    },
+    "class_counts": [
+      103,
+      114,
+      118,
+      101,
+      100,
+      85,
+      105,
+      114,
+      115,
+      94
+    ]
+  },
+  "source_sha256": {
+    "test_data.npy": "0df3082c14f7b62f6f5a264181fd7a243533f9463562f5986addf2f80b4060b2"
+  },
+  "checkpoint_sha256": "8d6cbaf7d1f7225539c9892765789a0816ca37c0c087612f0ff6cc61bc38cbd3",
+  "selected": {
+    "id": 56,
+    "batch_size": 176,
+    "activation": "relu",
+    "fitness": 0.8673357730026364,
+    "birth": 12,
+    "parents": [
+      44,
+      49
+    ],
+    "age": 0
+  },
+  "refit_sha256": "3e8de3081c661282e71b025a0c9922935fce9334b56e5f63821be22986eda247",
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 test --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "e0667b2e2ad2",
+    "allocation": "d83bfdc9-9ecc-db3d-0abf-eaa12a887d05",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true
+  }
+}

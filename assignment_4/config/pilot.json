@@ -1,0 +1,5 @@
+{
+  "split_seed": 490,
+  "training": {"epochs": 2, "seed": 49004, "hidden": 64, "learning_rate": 0.10, "eval_batch": 2048},
+  "chromosomes": [[16, "relu"], [128, "sigmoid"], [1024, "tanh"]]
+}

@@ -1,0 +1,62 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:25:53Z
++ hostname
+21200974c164
++ printf 'Nomad allocation %s\n' c568bff0-e105-d37c-5bd7-503aac840dd7
+Nomad allocation c568bff0-e105-d37c-5bd7-503aac840dd7
++ uname -a
+Linux 21200974c164 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ [[ cpu == cpu ]]
++ /opt/tljh/user/bin/python -u -m part2.supplement alternative --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:50: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Start trial 01: [16, 'relu'] (initial)
+{"trial": 1, "source": "initial", "pair": [16, "relu"], "epochs": 69, "updates": 32844, "stop_reason": "plateau", "seconds": 15.116672551259398, "score": 0.9627094536194194, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 4.145782440900803e-06}
+Start trial 02: [96, 'tanh'] (initial)
+{"trial": 2, "source": "initial", "pair": [96, "tanh"], "epochs": 227, "updates": 18160, "stop_reason": "plateau", "seconds": 12.555117866024375, "score": 0.9555888929978595, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 4.666857421398163e-06}
+Start trial 03: [512, 'relu'] (initial)
+{"trial": 3, "source": "initial", "pair": [512, "relu"], "epochs": 384, "updates": 5760, "stop_reason": "unresolved_at_hard_cap", "seconds": 10.506828000303358, "score": 0.9551546546470162, "capped_score": 0.9551546546470162, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 3.244727849960327e-06, "registered_at_cap": true}
+Start trial 04: [1024, 'sigmoid'] (initial)
+{"trial": 4, "source": "initial", "pair": [1024, "sigmoid"], "epochs": 176, "updates": 1408, "stop_reason": "plateau", "seconds": 4.040152869187295, "score": 0.8511986173629676, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 4.216097295284271e-06}
+Start trial 05: [1024, 'tanh'] (initial)
+{"trial": 5, "source": "initial", "pair": [1024, "tanh"], "epochs": 130, "updates": 1040, "stop_reason": "plateau", "seconds": 3.0823493278585374, "score": 0.8987899731522202, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 3.295019268989563e-06}
+Start trial 06: [256, 'sigmoid'] (initial)
+{"trial": 6, "source": "initial", "pair": [256, "sigmoid"], "epochs": 132, "updates": 3960, "stop_reason": "plateau", "seconds": 4.527667454909533, "score": 0.8971571722515799, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 5.257781594991684e-06}
+Start trial 07: [145, 'relu'] (expected_improvement)
+{"trial": 7, "source": "expected_improvement", "pair": [145, "relu"], "epochs": 234, "updates": 12402, "stop_reason": "plateau", "seconds": 10.058742091991007, "score": 0.9626439861675596, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.012022492941468954}
+Start trial 08: [341, 'relu'] (expected_improvement)
+{"trial": 8, "source": "expected_improvement", "pair": [341, "relu"], "epochs": 373, "updates": 8579, "stop_reason": "plateau", "seconds": 11.402748218737543, "score": 0.959424754502586, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.0026157209649682045}
+Start trial 09: [481, 'tanh'] (expected_improvement)
+{"trial": 9, "source": "expected_improvement", "pair": [481, "tanh"], "epochs": 317, "updates": 5072, "stop_reason": "plateau", "seconds": 8.807533885352314, "score": 0.9430394572155217, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.010174882132560015}
+Start trial 10: [265, 'tanh'] (expected_improvement)
+{"trial": 10, "source": "expected_improvement", "pair": [265, "tanh"], "epochs": 384, "updates": 11136, "stop_reason": "unresolved_at_hard_cap", "seconds": 13.215062384027988, "score": 0.9508112987848847, "capped_score": 0.9508112987848847, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.00811584573239088, "registered_at_cap": true}
+Start trial 11: [687, 'relu'] (expected_improvement)
+{"trial": 11, "source": "expected_improvement", "pair": [687, "relu"], "epochs": 296, "updates": 3552, "stop_reason": "plateau", "seconds": 7.166434830054641, "score": 0.9487072141451047, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.0030161808244884014}
+Start trial 12: [603, 'sigmoid'] (expected_improvement)
+{"trial": 12, "source": "expected_improvement", "pair": [603, "sigmoid"], "epochs": 155, "updates": 2015, "stop_reason": "plateau", "seconds": 3.9296675408259034, "score": 0.8704208150085353, "capped_score": null, "running_best": 0.9627094536194194, "fit_starts": 1, "proposal_seconds": 0.0029932670295238495}
+Start trial 13: [16, 'sigmoid'] (expected_improvement)
+{"trial": 13, "source": "expected_improvement", "pair": [16, "sigmoid"], "epochs": 174, "updates": 82824, "stop_reason": "plateau", "seconds": 38.433386670891196, "score": 0.9634895597842885, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.002940577920526266}
+Start trial 14: [16, 'tanh'] (expected_improvement)
+{"trial": 14, "source": "expected_improvement", "pair": [16, "tanh"], "epochs": 86, "updates": 40936, "stop_reason": "plateau", "seconds": 19.115532537922263, "score": 0.9609388144227223, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.002949291840195656}
+Start trial 15: [241, 'relu'] (expected_improvement)
+{"trial": 15, "source": "expected_improvement", "pair": [241, "relu"], "epochs": 315, "updates": 10080, "stop_reason": "plateau", "seconds": 11.049725134856999, "score": 0.9605176498209167, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0031943880021572113}
+Start trial 16: [706, 'tanh'] (expected_improvement)
+{"trial": 16, "source": "expected_improvement", "pair": [706, "tanh"], "epochs": 141, "updates": 1551, "stop_reason": "plateau", "seconds": 3.5346540161408484, "score": 0.9082676477447815, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003190232440829277}
+Start trial 17: [844, 'relu'] (expected_improvement)
+{"trial": 17, "source": "expected_improvement", "pair": [844, "relu"], "epochs": 187, "updates": 1870, "stop_reason": "plateau", "seconds": 4.338571916334331, "score": 0.9329479655858629, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0031438726000487804}
+Start trial 18: [371, 'tanh'] (expected_improvement)
+{"trial": 18, "source": "expected_improvement", "pair": [371, "tanh"], "epochs": 384, "updates": 8064, "stop_reason": "unresolved_at_hard_cap", "seconds": 11.768081272952259, "score": 0.9489065484457946, "capped_score": 0.9489065484457946, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003076802007853985, "registered_at_cap": true}
+Start trial 19: [426, 'relu'] (expected_improvement)
+{"trial": 19, "source": "expected_improvement", "pair": [426, "relu"], "epochs": 384, "updates": 6912, "stop_reason": "unresolved_at_hard_cap", "seconds": 10.814059361815453, "score": 0.9573883163337511, "capped_score": 0.9573883163337511, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003092154860496521, "registered_at_cap": true}
+Start trial 20: [83, 'sigmoid'] (expected_improvement)
+{"trial": 20, "source": "expected_improvement", "pair": [83, "sigmoid"], "epochs": 384, "updates": 35328, "stop_reason": "unresolved_at_hard_cap", "seconds": 23.195940467063338, "score": 0.9534199166800941, "capped_score": 0.9534199166800941, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003202080260962248, "registered_at_cap": true}
+Start trial 21: [76, 'relu'] (expected_improvement)
+{"trial": 21, "source": "expected_improvement", "pair": [76, "relu"], "epochs": 163, "updates": 16463, "stop_reason": "plateau", "seconds": 10.321879358030856, "score": 0.9626598210214743, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.0028191660530865192}
+Start trial 22: [1024, 'relu'] (expected_improvement)
+{"trial": 22, "source": "expected_improvement", "pair": [1024, "relu"], "epochs": 189, "updates": 1512, "stop_reason": "plateau", "seconds": 4.250028128735721, "score": 0.9227362111322694, "capped_score": null, "running_best": 0.9634895597842885, "fit_starts": 1, "proposal_seconds": 0.003103011753410101}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:30:05Z

@@ -1,0 +1,45 @@
+{
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part2 plots --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "hostname": "0d649193bea3",
+    "allocation": "b6f04db9-c4e6-bd04-cde2-5aa1d03b8123",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "registered": 16,
+  "observed_by_activation": {
+    "relu": {
+      "count": 5,
+      "min_observed_sd": 0.00011687602838491835,
+      "max_grid_sd": 0.03393157115377229,
+      "largest_sd_batch": 405
+    },
+    "sigmoid": {
+      "count": 6,
+      "min_observed_sd": 0.00011688059971537226,
+      "max_grid_sd": 0.028612461558926484,
+      "largest_sd_batch": 444
+    },
+    "tanh": {
+      "count": 5,
+      "min_observed_sd": 0.00011688067168544018,
+      "max_grid_sd": 0.033021480062083775,
+      "largest_sd_batch": 362
+    }
+  },
+  "plotting_grid": 3027,
+  "search_sha256": "b263206565befc910b5f639c810467889e7422889129d2d55a8dd7d29a3b78fe",
+  "refit_sha256": "d1810e19813c6d3d19fd1f904bc1a2c190a64bc70d934a950e727d7f047a81b8"
+}

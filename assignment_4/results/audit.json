@@ -1,0 +1,48 @@
+{
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 audit --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "516e45132160",
+    "allocation": "5820eab1-c324-72b5-ba1d-6717df23f1fe",
+    "visible_devices": null,
+    "nvidia_visible_devices": null
+  },
+  "status": "passed",
+  "pages": 4,
+  "figures_pixels": {
+    "population": [
+      1704,
+      660
+    ],
+    "training": [
+      1704,
+      636
+    ],
+    "coverage": [
+      1704,
+      708
+    ]
+  },
+  "final_generation": 12,
+  "final_winner": {
+    "id": 56,
+    "batch_size": 176,
+    "activation": "relu",
+    "fitness": 0.8673357730026364,
+    "birth": 12,
+    "parents": [
+      44,
+      49
+    ],
+    "age": 0
+  },
+  "test_macro_f1": 0.9092310356451025,
+  "verified_allocations": {
+    "c8b02715-9c1b-30b2-891c-ad5f10a486d6": "mlds-deepdish5",
+    "f5342cc7-6751-c9df-6671-8f53dfb546b1": "mlds-deepdish5",
+    "d83bfdc9-9ecc-db3d-0abf-eaa12a887d05": "mlds-deepdish5",
+    "301c5534-5380-d1cc-48a7-57bb79c0af7e": "mlds-deepdish5",
+    "9ba0e41d-308d-5884-cfd0-3f4fd2a20fdb": "mlds-deepdish5",
+    "54ed53d4-6246-d167-bb03-f29b81e6d96b": "mlds-deepdish5",
+    "e19b715f-edbd-0a5e-6a99-68db40ad1e17": "mlds-deepdish5"
+  }
+}

@@ -1,0 +1,154 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:25:53Z
++ hostname
+21a667ef8919
++ printf 'Nomad allocation %s\n' 9dbcace8-ff5f-50aa-bbae-1c04af1b4c26
+Nomad allocation 9dbcace8-ff5f-50aa-bbae-1c04af1b4c26
++ uname -a
+Linux 21a667ef8919 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ [[ cpu == cpu ]]
++ /opt/tljh/user/bin/python -u -m part2.supplement random --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results
+{"seed": 49101, "fit": 1, "pair": [28, "sigmoid"], "score": 0.8741599700594082, "updates": 2176, "seconds": 1.1009018290787935}
+{"seed": 49101, "fit": 2, "pair": [623, "relu"], "score": 0.7899884147903861, "updates": 104, "seconds": 0.20386276300996542}
+{"seed": 49101, "fit": 3, "pair": [838, "sigmoid"], "score": 0.5124952262564477, "updates": 80, "seconds": 0.19083139766007662}
+{"seed": 49101, "fit": 4, "pair": [572, "sigmoid"], "score": 0.563384864825458, "updates": 112, "seconds": 0.20250172214582562}
+{"seed": 49101, "fit": 5, "pair": [192, "tanh"], "score": 0.8527705765175382, "updates": 320, "seconds": 0.3011419312097132}
+{"seed": 49101, "fit": 6, "pair": [27, "relu"], "score": 0.9353023346074639, "updates": 2256, "seconds": 1.1100813299417496}
+{"seed": 49101, "fit": 7, "pair": [706, "tanh"], "score": 0.784242087818128, "updates": 88, "seconds": 0.19936525030061603}
+{"seed": 49101, "fit": 8, "pair": [763, "relu"], "score": 0.7635077252154858, "updates": 80, "seconds": 0.18594957096502185}
+{"seed": 49101, "fit": 9, "pair": [605, "sigmoid"], "score": 0.5097760856606792, "updates": 104, "seconds": 0.19691231288015842}
+{"seed": 49101, "fit": 10, "pair": [899, "sigmoid"], "score": 0.43102352239475683, "updates": 72, "seconds": 0.18472880963236094}
+{"seed": 49101, "fit": 11, "pair": [535, "relu"], "score": 0.8030966221355298, "updates": 120, "seconds": 0.2031617220491171}
+{"seed": 49101, "fit": 12, "pair": [663, "sigmoid"], "score": 0.502445787929324, "updates": 96, "seconds": 0.19658369105309248}
+{"seed": 49101, "fit": 13, "pair": [341, "sigmoid"], "score": 0.639887934918792, "updates": 184, "seconds": 0.25114870769903064}
+{"seed": 49101, "fit": 14, "pair": [781, "relu"], "score": 0.7637120854959789, "updates": 80, "seconds": 0.1842706031166017}
+{"seed": 49101, "fit": 15, "pair": [712, "tanh"], "score": 0.7847540105762216, "updates": 88, "seconds": 0.2013965672813356}
+{"seed": 49101, "fit": 16, "pair": [207, "tanh"], "score": 0.8503312863487265, "updates": 296, "seconds": 0.3021430508233607}
+{"seed": 49101, "fit": 17, "pair": [894, "sigmoid"], "score": 0.42967251959616004, "updates": 72, "seconds": 0.1874918220564723}
+{"seed": 49101, "fit": 18, "pair": [767, "sigmoid"], "score": 0.446371860892311, "updates": 80, "seconds": 0.18595260428264737}
+{"seed": 49101, "fit": 19, "pair": [357, "sigmoid"], "score": 0.635630939068894, "updates": 176, "seconds": 0.24634307390078902}
+{"seed": 49101, "fit": 20, "pair": [594, "sigmoid"], "score": 0.5165840901819962, "updates": 104, "seconds": 0.21925738081336021}
+{"seed": 49101, "fit": 21, "pair": [104, "sigmoid"], "score": 0.803591406647894, "updates": 592, "seconds": 0.4332361789420247}
+{"seed": 49101, "fit": 22, "pair": [982, "tanh"], "score": 0.7641397733858122, "updates": 64, "seconds": 0.1885829078964889}
+{"seed": 49101, "fit": 23, "pair": [558, "sigmoid"], "score": 0.5305250583304512, "updates": 112, "seconds": 0.20367182791233063}
+{"seed": 49101, "fit": 24, "pair": [32, "tanh"], "score": 0.9162213256179541, "updates": 1904, "seconds": 0.972000649664551}
+{"seed": 49101, "fit": 25, "pair": [892, "sigmoid"], "score": 0.4288149893112735, "updates": 72, "seconds": 0.1854885988868773}
+{"seed": 49101, "fit": 26, "pair": [436, "sigmoid"], "score": 0.6035135814370733, "updates": 144, "seconds": 0.2308855322189629}
+{"seed": 49101, "fit": 27, "pair": [820, "relu"], "score": 0.7672567168091782, "updates": 80, "seconds": 0.1859471071511507}
+{"seed": 49101, "fit": 28, "pair": [834, "sigmoid"], "score": 0.4732392941868996, "updates": 80, "seconds": 0.18980450881645083}
+{"seed": 49101, "fit": 29, "pair": [67, "tanh"], "score": 0.89642955860306, "updates": 912, "seconds": 0.5569443036802113}
+{"seed": 49101, "fit": 30, "pair": [863, "tanh"], "score": 0.770030690178915, "updates": 72, "seconds": 0.19256624905392528}
+{"seed": 49101, "fit": 31, "pair": [743, "sigmoid"], "score": 0.511676034212847, "updates": 88, "seconds": 0.1901857601478696}
+{"seed": 49101, "fit": 32, "pair": [632, "tanh"], "score": 0.796506206750425, "updates": 104, "seconds": 0.2068989952094853}
+{"seed": 49101, "fit": 33, "pair": [38, "sigmoid"], "score": 0.859055674069562, "updates": 1608, "seconds": 0.8413567678071558}
+{"seed": 49101, "fit": 34, "pair": [507, "tanh"], "score": 0.80591374773802, "updates": 128, "seconds": 0.23012028401717544}
+{"seed": 49101, "fit": 35, "pair": [218, "sigmoid"], "score": 0.704726430355203, "updates": 280, "seconds": 0.2928759790956974}
+{"seed": 49101, "fit": 36, "pair": [133, "relu"], "score": 0.8813226311843433, "updates": 464, "seconds": 0.3610200113616884}
+{"seed": 49101, "fit": 37, "pair": [682, "relu"], "score": 0.7831981068593158, "updates": 96, "seconds": 0.19259559316560626}
+{"seed": 49101, "fit": 38, "pair": [332, "sigmoid"], "score": 0.6303235199629904, "updates": 184, "seconds": 0.2455758540891111}
+{"seed": 49101, "fit": 39, "pair": [706, "relu"], "score": 0.7748376916793525, "updates": 88, "seconds": 0.18788101570680737}
+{"seed": 49101, "fit": 40, "pair": [167, "relu"], "score": 0.8651464122044941, "updates": 368, "seconds": 0.3176995818503201}
+{"seed": 49101, "fit": 41, "pair": [586, "tanh"], "score": 0.7967198019508743, "updates": 104, "seconds": 0.20678338082507253}
+{"seed": 49101, "fit": 42, "pair": [868, "relu"], "score": 0.7483833689537575, "updates": 72, "seconds": 0.1816703351214528}
+{"seed": 49101, "fit": 43, "pair": [353, "sigmoid"], "score": 0.6326046387605448, "updates": 176, "seconds": 0.2446028757840395}
+{"seed": 49101, "fit": 44, "pair": [138, "tanh"], "score": 0.86799836460617, "updates": 448, "seconds": 0.3600594010204077}
+{"seed": 49101, "fit": 45, "pair": [759, "sigmoid"], "score": 0.41616590844411255, "updates": 88, "seconds": 0.18923177104443312}
+{"seed": 49101, "fit": 46, "pair": [482, "relu"], "score": 0.804352277513957, "updates": 128, "seconds": 0.21247055707499385}
+{"seed": 49102, "fit": 1, "pair": [885, "relu"], "score": 0.7488846437162484, "updates": 72, "seconds": 0.1810957551933825}
+{"seed": 49102, "fit": 2, "pair": [354, "sigmoid"], "score": 0.6368871533543126, "updates": 176, "seconds": 0.24035894311964512}
+{"seed": 49102, "fit": 3, "pair": [576, "relu"], "score": 0.7960555142917116, "updates": 112, "seconds": 0.19875688990578055}
+{"seed": 49102, "fit": 4, "pair": [1006, "tanh"], "score": 0.7641627380454498, "updates": 64, "seconds": 0.1866473970003426}
+{"seed": 49102, "fit": 5, "pair": [554, "sigmoid"], "score": 0.5298043899380783, "updates": 112, "seconds": 0.20271586487069726}
+{"seed": 49102, "fit": 6, "pair": [73, "sigmoid"], "score": 0.825799574614632, "updates": 840, "seconds": 0.5195958483964205}
+{"seed": 49102, "fit": 7, "pair": [694, "relu"], "score": 0.7729006831305444, "updates": 88, "seconds": 0.18873116001486778}
+{"seed": 49102, "fit": 8, "pair": [675, "relu"], "score": 0.7853730929471039, "updates": 96, "seconds": 0.19249263824895024}
+{"seed": 49102, "fit": 9, "pair": [569, "relu"], "score": 0.7932876542381633, "updates": 112, "seconds": 0.19907568721100688}
+{"seed": 49102, "fit": 10, "pair": [33, "sigmoid"], "score": 0.8655259215752107, "updates": 1848, "seconds": 0.9433598672039807}
+{"seed": 49102, "fit": 11, "pair": [152, "tanh"], "score": 0.8670157984400605, "updates": 408, "seconds": 0.3411539220251143}
+{"seed": 49102, "fit": 12, "pair": [895, "relu"], "score": 0.7522682214219601, "updates": 72, "seconds": 0.1836788561195135}
+{"seed": 49102, "fit": 13, "pair": [267, "tanh"], "score": 0.840272804798253, "updates": 232, "seconds": 0.27277930406853557}
+{"seed": 49102, "fit": 14, "pair": [674, "relu"], "score": 0.7845274911713346, "updates": 96, "seconds": 0.19261162728071213}
+{"seed": 49102, "fit": 15, "pair": [573, "sigmoid"], "score": 0.5586476677215566, "updates": 112, "seconds": 0.20272486796602607}
+{"seed": 49102, "fit": 16, "pair": [909, "tanh"], "score": 0.768771945641176, "updates": 72, "seconds": 0.19096645200625062}
+{"seed": 49102, "fit": 17, "pair": [456, "sigmoid"], "score": 0.5762803378597718, "updates": 136, "seconds": 0.2275042231194675}
+{"seed": 49102, "fit": 18, "pair": [407, "relu"], "score": 0.8161179879631085, "updates": 152, "seconds": 0.22867331514135003}
+{"seed": 49102, "fit": 19, "pair": [702, "sigmoid"], "score": 0.4766191947648985, "updates": 88, "seconds": 0.19425562117248774}
+{"seed": 49102, "fit": 20, "pair": [484, "sigmoid"], "score": 0.5594649875688136, "updates": 128, "seconds": 0.21523254830390215}
+{"seed": 49102, "fit": 21, "pair": [524, "sigmoid"], "score": 0.5566632701499337, "updates": 120, "seconds": 0.2089946768246591}
+{"seed": 49102, "fit": 22, "pair": [75, "tanh"], "score": 0.8915517655959577, "updates": 816, "seconds": 0.5185787840746343}
+{"seed": 49102, "fit": 23, "pair": [215, "relu"], "score": 0.8544549482570065, "updates": 288, "seconds": 0.2928438922390342}
+{"seed": 49102, "fit": 24, "pair": [926, "sigmoid"], "score": 0.44963882450241377, "updates": 72, "seconds": 0.18669248512014747}
+{"seed": 49102, "fit": 25, "pair": [203, "tanh"], "score": 0.8517349645980353, "updates": 304, "seconds": 0.3068379210308194}
+{"seed": 49102, "fit": 26, "pair": [556, "tanh"], "score": 0.8022432978471334, "updates": 112, "seconds": 0.21027408493682742}
+{"seed": 49102, "fit": 27, "pair": [742, "sigmoid"], "score": 0.5054597404195741, "updates": 88, "seconds": 0.190799490083009}
+{"seed": 49102, "fit": 28, "pair": [540, "relu"], "score": 0.8066753997359679, "updates": 120, "seconds": 0.20377002516761422}
+{"seed": 49102, "fit": 29, "pair": [985, "sigmoid"], "score": 0.38622702754647825, "updates": 64, "seconds": 0.18143195798620582}
+{"seed": 49102, "fit": 30, "pair": [299, "relu"], "score": 0.8377830128357985, "updates": 208, "seconds": 0.25506410701200366}
+{"seed": 49102, "fit": 31, "pair": [78, "relu"], "score": 0.9013600759266861, "updates": 784, "seconds": 0.4916371866129339}
+{"seed": 49102, "fit": 32, "pair": [668, "sigmoid"], "score": 0.5134254483961193, "updates": 96, "seconds": 0.19462631782516837}
+{"seed": 49102, "fit": 33, "pair": [737, "relu"], "score": 0.7731425112419494, "updates": 88, "seconds": 0.18913655821233988}
+{"seed": 49102, "fit": 34, "pair": [190, "relu"], "score": 0.8614592172423488, "updates": 328, "seconds": 0.2989250682294369}
+{"seed": 49102, "fit": 35, "pair": [190, "sigmoid"], "score": 0.7213703723971043, "updates": 328, "seconds": 0.30624621314927936}
+{"seed": 49102, "fit": 36, "pair": [96, "tanh"], "score": 0.8827502220212702, "updates": 640, "seconds": 0.4389471597969532}
+{"seed": 49102, "fit": 37, "pair": [162, "sigmoid"], "score": 0.744097350330097, "updates": 376, "seconds": 0.32702992856502533}
+{"seed": 49102, "fit": 38, "pair": [37, "relu"], "score": 0.929029984843497, "updates": 1648, "seconds": 0.8502261661924422}
+{"seed": 49102, "fit": 39, "pair": [937, "tanh"], "score": 0.7684214414894027, "updates": 72, "seconds": 0.1924966056831181}
+{"seed": 49102, "fit": 40, "pair": [73, "relu"], "score": 0.9012652521476211, "updates": 840, "seconds": 0.5155174536630511}
+{"seed": 49102, "fit": 41, "pair": [769, "tanh"], "score": 0.7755074372376312, "updates": 80, "seconds": 0.1943039041943848}
+{"seed": 49102, "fit": 42, "pair": [845, "sigmoid"], "score": 0.3264009951786385, "updates": 80, "seconds": 0.18794073490425944}
+{"seed": 49102, "fit": 43, "pair": [849, "tanh"], "score": 0.7691338353074814, "updates": 72, "seconds": 0.19212365709245205}
+{"seed": 49102, "fit": 44, "pair": [177, "relu"], "score": 0.857284315353712, "updates": 352, "seconds": 0.3110573859885335}
+{"seed": 49102, "fit": 45, "pair": [333, "tanh"], "score": 0.8304525458616135, "updates": 184, "seconds": 0.24890065798535943}
+{"seed": 49102, "fit": 46, "pair": [801, "relu"], "score": 0.7651234525210002, "updates": 80, "seconds": 0.18379972781985998}
+{"seed": 49103, "fit": 1, "pair": [77, "tanh"], "score": 0.8939291800205392, "updates": 792, "seconds": 0.504408722743392}
+{"seed": 49103, "fit": 2, "pair": [338, "sigmoid"], "score": 0.644043750438051, "updates": 184, "seconds": 0.2489351499825716}
+{"seed": 49103, "fit": 3, "pair": [791, "sigmoid"], "score": 0.45657182720990586, "updates": 80, "seconds": 0.19047052785754204}
+{"seed": 49103, "fit": 4, "pair": [858, "relu"], "score": 0.7496030117784631, "updates": 72, "seconds": 0.1832685610279441}
+{"seed": 49103, "fit": 5, "pair": [650, "relu"], "score": 0.7837111329683228, "updates": 96, "seconds": 0.1941619818098843}
+{"seed": 49103, "fit": 6, "pair": [370, "sigmoid"], "score": 0.6213194150991337, "updates": 168, "seconds": 0.23739040503278375}
+{"seed": 49103, "fit": 7, "pair": [250, "sigmoid"], "score": 0.6918640865186851, "updates": 248, "seconds": 0.2750204438343644}
+{"seed": 49103, "fit": 8, "pair": [484, "tanh"], "score": 0.8118991594797024, "updates": 128, "seconds": 0.2193659241311252}
+{"seed": 49103, "fit": 9, "pair": [363, "sigmoid"], "score": 0.6059981979506825, "updates": 168, "seconds": 0.24307535588741302}
+{"seed": 49103, "fit": 10, "pair": [783, "relu"], "score": 0.7628415938343351, "updates": 80, "seconds": 0.18557322723791003}
+{"seed": 49103, "fit": 11, "pair": [707, "relu"], "score": 0.7748376916793525, "updates": 88, "seconds": 0.19142458774149418}
+{"seed": 49103, "fit": 12, "pair": [226, "sigmoid"], "score": 0.7050628727260664, "updates": 272, "seconds": 0.28806479927152395}
+{"seed": 49103, "fit": 13, "pair": [397, "sigmoid"], "score": 0.6363468376560611, "updates": 160, "seconds": 0.23948585521429777}
+{"seed": 49103, "fit": 14, "pair": [286, "sigmoid"], "score": 0.6641185991611905, "updates": 216, "seconds": 0.2622461039572954}
+{"seed": 49103, "fit": 15, "pair": [659, "tanh"], "score": 0.7921738213215215, "updates": 96, "seconds": 0.20124621223658323}
+{"seed": 49103, "fit": 16, "pair": [732, "tanh"], "score": 0.7841202438115552, "updates": 88, "seconds": 0.19891853211447597}
+{"seed": 49103, "fit": 17, "pair": [327, "sigmoid"], "score": 0.652330791190703, "updates": 192, "seconds": 0.25513615692034364}
+{"seed": 49103, "fit": 18, "pair": [391, "sigmoid"], "score": 0.6201568104459271, "updates": 160, "seconds": 0.23937076330184937}
+{"seed": 49103, "fit": 19, "pair": [813, "relu"], "score": 0.7652696421643518, "updates": 80, "seconds": 0.18562903068959713}
+{"seed": 49103, "fit": 20, "pair": [391, "tanh"], "score": 0.8246862261983265, "updates": 160, "seconds": 0.23707000399008393}
+{"seed": 49103, "fit": 21, "pair": [632, "relu"], "score": 0.7837652016233693, "updates": 104, "seconds": 0.1976795750670135}
+{"seed": 49103, "fit": 22, "pair": [94, "tanh"], "score": 0.8846207699999098, "updates": 648, "seconds": 0.44481515791267157}
+{"seed": 49103, "fit": 23, "pair": [45, "relu"], "score": 0.9227411963351558, "updates": 1360, "seconds": 0.7349188840016723}
+{"seed": 49103, "fit": 24, "pair": [552, "tanh"], "score": 0.8016572871372152, "updates": 112, "seconds": 0.21124605182558298}
+{"seed": 49103, "fit": 25, "pair": [540, "tanh"], "score": 0.8124318141916907, "updates": 120, "seconds": 0.21298971632495522}
+{"seed": 49103, "fit": 26, "pair": [251, "tanh"], "score": 0.8455778497614908, "updates": 248, "seconds": 0.27819521399214864}
+{"seed": 49103, "fit": 27, "pair": [143, "relu"], "score": 0.8775720105851248, "updates": 432, "seconds": 0.345438445918262}
+{"seed": 49103, "fit": 28, "pair": [521, "sigmoid"], "score": 0.5548534416571012, "updates": 120, "seconds": 0.21533820684999228}
+{"seed": 49103, "fit": 29, "pair": [823, "tanh"], "score": 0.7772445755981405, "updates": 80, "seconds": 0.19722301000729203}
+{"seed": 49103, "fit": 30, "pair": [1015, "sigmoid"], "score": 0.40293097867601624, "updates": 64, "seconds": 0.18430071976035833}
+{"seed": 49103, "fit": 31, "pair": [397, "tanh"], "score": 0.8250855603920954, "updates": 160, "seconds": 0.23789154598489404}
+{"seed": 49103, "fit": 32, "pair": [239, "relu"], "score": 0.846763987558784, "updates": 256, "seconds": 0.2774742026813328}
+{"seed": 49103, "fit": 33, "pair": [507, "relu"], "score": 0.793377049800511, "updates": 128, "seconds": 0.22655836585909128}
+{"seed": 49103, "fit": 34, "pair": [1013, "relu"], "score": 0.7274315777077882, "updates": 64, "seconds": 0.18140701111406088}
+{"seed": 49103, "fit": 35, "pair": [51, "sigmoid"], "score": 0.8445395454919506, "updates": 1200, "seconds": 0.672869497910142}
+{"seed": 49103, "fit": 36, "pair": [463, "relu"], "score": 0.8098947206221998, "updates": 136, "seconds": 0.22160786483436823}
+{"seed": 49103, "fit": 37, "pair": [248, "relu"], "score": 0.8462813405985559, "updates": 248, "seconds": 0.26902697002515197}
+{"seed": 49103, "fit": 38, "pair": [497, "relu"], "score": 0.807463097819007, "updates": 128, "seconds": 0.214680349919945}
+{"seed": 49103, "fit": 39, "pair": [90, "relu"], "score": 0.9003017329142571, "updates": 680, "seconds": 0.44751965207979083}
+{"seed": 49103, "fit": 40, "pair": [897, "sigmoid"], "score": 0.43070043049036943, "updates": 72, "seconds": 0.18642361229285598}
+{"seed": 49103, "fit": 41, "pair": [452, "relu"], "score": 0.8092050676412168, "updates": 136, "seconds": 0.22065118234604597}
+{"seed": 49103, "fit": 42, "pair": [965, "tanh"], "score": 0.7630542173851683, "updates": 64, "seconds": 0.19027714896947145}
+{"seed": 49103, "fit": 43, "pair": [843, "sigmoid"], "score": 0.44575631687047934, "updates": 80, "seconds": 0.1904503684490919}
+{"seed": 49103, "fit": 44, "pair": [397, "relu"], "score": 0.8227769596568224, "updates": 160, "seconds": 0.23329724930226803}
+{"seed": 49103, "fit": 45, "pair": [794, "sigmoid"], "score": 0.45409754100698185, "updates": 80, "seconds": 0.1896205940283835}
+{"seed": 49103, "fit": 46, "pair": [634, "tanh"], "score": 0.7873913869848884, "updates": 104, "seconds": 0.20861316611990333}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:26:37Z

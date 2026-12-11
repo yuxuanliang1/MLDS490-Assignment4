@@ -1,0 +1,187 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 55,
+      "mean_loss": 1.8910508415861091,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.6489757252239251,
+      "seconds": 0.03652293095365167
+    },
+    {
+      "epoch": 2,
+      "updates": 110,
+      "mean_loss": 1.1426587783702848,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.7864354157315351,
+      "seconds": 0.034885126166045666
+    },
+    {
+      "epoch": 3,
+      "updates": 165,
+      "mean_loss": 0.7890872295957234,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8177712356536025,
+      "seconds": 0.04002192709594965
+    },
+    {
+      "epoch": 4,
+      "updates": 220,
+      "mean_loss": 0.6405231571628401,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8441188226534002,
+      "seconds": 0.040327804163098335
+    },
+    {
+      "epoch": 5,
+      "updates": 275,
+      "mean_loss": 0.5606882236228591,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8469038719703519,
+      "seconds": 0.0404344848357141
+    },
+    {
+      "epoch": 6,
+      "updates": 330,
+      "mean_loss": 0.5102543166997215,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8622325992002837,
+      "seconds": 0.04073169967159629
+    },
+    {
+      "epoch": 7,
+      "updates": 385,
+      "mean_loss": 0.47314386426920246,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8707093466546201,
+      "seconds": 0.040294405072927475
+    },
+    {
+      "epoch": 8,
+      "updates": 440,
+      "mean_loss": 0.4444335219212987,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8623083170564094,
+      "seconds": 0.04051713878288865
+    },
+    {
+      "epoch": 9,
+      "updates": 495,
+      "mean_loss": 0.4210099772118315,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8774056757454213,
+      "seconds": 0.04060219507664442
+    },
+    {
+      "epoch": 10,
+      "updates": 550,
+      "mean_loss": 0.40047489545845594,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.889935800459118,
+      "seconds": 0.04044134495779872
+    },
+    {
+      "epoch": 11,
+      "updates": 605,
+      "mean_loss": 0.3831578677875775,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8887620204161175,
+      "seconds": 0.04082929575815797
+    },
+    {
+      "epoch": 12,
+      "updates": 660,
+      "mean_loss": 0.36876455044262896,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.8911521192717332,
+      "seconds": 0.04044680297374725
+    },
+    {
+      "epoch": 13,
+      "updates": 715,
+      "mean_loss": 0.3557418016772617,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.9053045115558838,
+      "seconds": 0.03906116681173444
+    },
+    {
+      "epoch": 14,
+      "updates": 770,
+      "mean_loss": 0.3424432820052275,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.9055128933017045,
+      "seconds": 0.040504708886146545
+    },
+    {
+      "epoch": 15,
+      "updates": 825,
+      "mean_loss": 0.33207014011111696,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.9033074093054374,
+      "seconds": 0.04055591719225049
+    },
+    {
+      "epoch": 16,
+      "updates": 880,
+      "mean_loss": 0.3223750868101161,
+      "last_batch_size": 13,
+      "training_macro_f1": 0.9145286473502479,
+      "seconds": 0.0403726720251143
+    }
+  ],
+  "updates": 880,
+  "seconds": 0.6813770937733352,
+  "peak_cuda_bytes": null,
+  "selected": {
+    "id": 56,
+    "batch_size": 176,
+    "activation": "relu",
+    "fitness": 0.8673357730026364,
+    "birth": 12,
+    "parents": [
+      44,
+      49
+    ],
+    "age": 0
+  },
+  "training_size": 9517,
+  "class_counts": [
+    999,
+    1094,
+    904,
+    1015,
+    897,
+    819,
+    907,
+    997,
+    930,
+    955
+  ],
+  "protocol": {
+    "epochs": 16,
+    "seed": 49004,
+    "hidden": 64,
+    "learning_rate": 0.1,
+    "eval_batch": 2048
+  },
+  "checkpoint_sha256": "8d6cbaf7d1f7225539c9892765789a0816ca37c0c087612f0ff6cc61bc38cbd3",
+  "search_sha256": "d82abdb792efaaff00c36025f85f373d5003c67726aecec809db8e1d866c1ea2",
+  "pixel_divisor": 1.0,
+  "invert_pixels": true,
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 refit --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "21f6fd7e720a",
+    "allocation": "54ed53d4-6246-d167-bb03-f29b81e6d96b",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true
+  }
+}

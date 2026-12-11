@@ -1,0 +1,42 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:11:33Z
++ hostname
+9c18aae96872
++ printf 'Nomad allocation %s\n' f5342cc7-6751-c9df-6671-8f53dfb546b1
+Nomad allocation f5342cc7-6751-c9df-6671-8f53dfb546b1
++ uname -a
+Linux 9c18aae96872 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run inspect
++ /opt/tljh/user/bin/python -u -m part1 inspect --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run pilot
++ /opt/tljh/user/bin/python -u -m part1 pilot --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
+{"batch_size": 16, "activation": "relu", "epochs": [{"epoch": 1, "updates": 476, "mean_loss": 2.3355583669884425, "last_batch_size": 14, "seconds": 0.1229935078881681}, {"epoch": 2, "updates": 952, "mean_loss": 2.301540798611111, "last_batch_size": 14, "seconds": 0.10783451283350587}], "updates": 952, "seconds": 0.23086339328438044, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.02064090480678605, "per_class_f1": [0.0, 0.2064090480678605, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "confusion_matrix": [[0, 200, 0, 0, 0, 0, 0, 0, 0, 0], [0, 219, 0, 0, 0, 0, 0, 0, 0, 0], [0, 181, 0, 0, 0, 0, 0, 0, 0, 0], [0, 203, 0, 0, 0, 0, 0, 0, 0, 0], [0, 179, 0, 0, 0, 0, 0, 0, 0, 0], [0, 164, 0, 0, 0, 0, 0, 0, 0, 0], [0, 181, 0, 0, 0, 0, 0, 0, 0, 0], [0, 199, 0, 0, 0, 0, 0, 0, 0, 0], [0, 186, 0, 0, 0, 0, 0, 0, 0, 0], [0, 191, 0, 0, 0, 0, 0, 0, 0, 0]], "size": 1903}, "training_examples_per_second": 65961.08539928614, "process_peak_rss_kib": 1049812}
+{"batch_size": 128, "activation": "sigmoid", "epochs": [{"epoch": 1, "updates": 60, "mean_loss": 2.277568972452062, "last_batch_size": 62, "seconds": 0.024395189713686705}, {"epoch": 2, "updates": 120, "mean_loss": 2.1601683063271606, "last_batch_size": 62, "seconds": 0.023011676035821438}], "updates": 120, "seconds": 0.047443690709769726, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.019278252611585944, "per_class_f1": [0.0, 0.0, 0.0, 0.19278252611585944, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "confusion_matrix": [[0, 0, 0, 200, 0, 0, 0, 0, 0, 0], [0, 0, 0, 219, 0, 0, 0, 0, 0, 0], [0, 0, 0, 181, 0, 0, 0, 0, 0, 0], [0, 0, 0, 203, 0, 0, 0, 0, 0, 0], [0, 0, 0, 179, 0, 0, 0, 0, 0, 0], [0, 0, 0, 164, 0, 0, 0, 0, 0, 0], [0, 0, 0, 181, 0, 0, 0, 0, 0, 0], [0, 0, 0, 199, 0, 0, 0, 0, 0, 0], [0, 0, 0, 186, 0, 0, 0, 0, 0, 0], [0, 0, 0, 191, 0, 0, 0, 0, 0, 0]], "size": 1903}, "training_examples_per_second": 320969.97034137166, "process_peak_rss_kib": 1049812}
+{"batch_size": 1024, "activation": "tanh", "epochs": [{"epoch": 1, "updates": 8, "mean_loss": 2.7564942560579198, "last_batch_size": 446, "seconds": 0.013849850744009018}, {"epoch": 2, "updates": 16, "mean_loss": 2.299140050400578, "last_batch_size": 446, "seconds": 0.012258467264473438}], "updates": 16, "seconds": 0.026143942028284073, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.058677643234737564, "per_class_f1": [0.0, 0.26118067978533094, 0.0, 0.0, 0.01098901098901099, 0.0, 0.3146067415730337, 0.0, 0.0, 0.0], "confusion_matrix": [[0, 110, 0, 0, 0, 0, 90, 0, 0, 0], [0, 219, 0, 0, 0, 0, 0, 0, 0, 0], [0, 118, 0, 0, 0, 0, 63, 0, 0, 0], [0, 151, 0, 0, 0, 0, 52, 0, 0, 0], [0, 150, 0, 0, 1, 0, 28, 0, 0, 0], [0, 127, 0, 0, 0, 0, 37, 0, 0, 0], [0, 83, 0, 0, 0, 0, 98, 0, 0, 0], [0, 199, 0, 0, 0, 0, 0, 0, 0, 0], [0, 116, 0, 0, 2, 0, 68, 0, 0, 0], [0, 185, 0, 0, 0, 0, 6, 0, 0, 0]], "size": 1903}, "training_examples_per_second": 582467.6318332348, "process_peak_rss_kib": 1049812}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:11:36Z
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:12:35Z
++ hostname
+d008f4e269e2
++ printf 'Nomad allocation %s\n' c8b02715-9c1b-30b2-891c-ad5f10a486d6
+Nomad allocation c8b02715-9c1b-30b2-891c-ad5f10a486d6
++ uname -a
+Linux d008f4e269e2 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run inspect
++ /opt/tljh/user/bin/python -u -m part1 inspect --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run pilot
++ /opt/tljh/user/bin/python -u -m part1 pilot --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
+{"batch_size": 16, "activation": "relu", "epochs": [{"epoch": 1, "updates": 476, "mean_loss": 0.8345206891704426, "last_batch_size": 14, "seconds": 0.13693831115961075}, {"epoch": 2, "updates": 952, "mean_loss": 0.3920497628751313, "last_batch_size": 14, "seconds": 0.14353680424392223}], "updates": 952, "seconds": 0.28052405873313546, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.9024633163690646, "per_class_f1": [0.9484029484029484, 0.9502262443438914, 0.8727272727272727, 0.8761904761904762, 0.9065155807365439, 0.887459807073955, 0.9336870026525199, 0.8956743002544529, 0.8608923884514436, 0.8928571428571429], "confusion_matrix": [[193, 2, 0, 0, 1, 2, 2, 0, 0, 0], [1, 210, 0, 1, 2, 1, 0, 2, 1, 1], [2, 1, 144, 7, 3, 2, 11, 3, 8, 0], [1, 1, 3, 184, 0, 4, 1, 1, 5, 3], [2, 1, 1, 1, 160, 0, 3, 0, 4, 7], [1, 0, 0, 11, 3, 138, 3, 1, 6, 1], [1, 2, 1, 0, 0, 0, 176, 0, 1, 0], [1, 0, 0, 4, 0, 0, 0, 176, 5, 13], [5, 6, 0, 7, 3, 0, 0, 0, 164, 1], [0, 0, 0, 2, 2, 0, 0, 11, 1, 175]], "size": 1903}, "training_examples_per_second": 54284.11405699254, "process_peak_rss_kib": 1050084}
+{"batch_size": 128, "activation": "sigmoid", "epochs": [{"epoch": 1, "updates": 60, "mean_loss": 2.230611886820331, "last_batch_size": 62, "seconds": 0.03135808929800987}, {"epoch": 2, "updates": 120, "mean_loss": 2.0652415318410164, "last_batch_size": 62, "seconds": 0.03061874071136117}], "updates": 120, "seconds": 0.06202165596187115, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.4655002509389824, "per_class_f1": [0.711943793911007, 0.6613672496025437, 0.54421768707483, 0.4439083232810615, 0.3783783783783784, 0.012121212121212121, 0.7664041994750657, 0.40784313725490196, 0.5065963060686016, 0.2222222222222222], "confusion_matrix": [[152, 18, 3, 25, 1, 0, 1, 0, 0, 0], [1, 208, 0, 4, 0, 0, 4, 1, 1, 0], [8, 37, 80, 25, 0, 0, 24, 0, 7, 0], [3, 11, 2, 184, 0, 0, 1, 0, 2, 0], [15, 22, 10, 51, 42, 0, 10, 0, 22, 7], [32, 16, 1, 82, 0, 1, 11, 0, 21, 0], [2, 14, 13, 6, 0, 0, 146, 0, 0, 0], [7, 35, 1, 86, 0, 0, 0, 52, 16, 2], [7, 31, 3, 47, 0, 0, 2, 0, 96, 0], [0, 18, 0, 116, 0, 0, 1, 3, 28, 25]], "size": 1903}, "training_examples_per_second": 245527.1431217778, "process_peak_rss_kib": 1050084}
+{"batch_size": 1024, "activation": "tanh", "epochs": [{"epoch": 1, "updates": 8, "mean_loss": 2.195344564699895, "last_batch_size": 446, "seconds": 0.025977742858231068}, {"epoch": 2, "updates": 16, "mean_loss": 1.9491297383930917, "last_batch_size": 446, "seconds": 0.031768023036420345}], "updates": 16, "seconds": 0.05779117392376065, "peak_cuda_bytes": null, "validation": {"macro_f1": 0.5289137128738186, "per_class_f1": [0.6326530612244898, 0.740909090909091, 0.4785714285714286, 0.570902394106814, 0.392, 0.2727272727272727, 0.7250608272506083, 0.5568862275449101, 0.4439746300211416, 0.4754521963824289], "confusion_matrix": [[155, 8, 4, 10, 5, 5, 11, 0, 0, 2], [10, 163, 1, 3, 2, 0, 8, 8, 9, 15], [23, 12, 67, 5, 4, 0, 33, 8, 25, 4], [12, 2, 1, 155, 2, 0, 2, 12, 12, 5], [26, 2, 7, 19, 49, 0, 9, 0, 27, 40], [36, 1, 0, 60, 1, 27, 12, 0, 26, 1], [4, 8, 16, 3, 0, 1, 149, 0, 0, 0], [12, 6, 0, 10, 2, 0, 1, 93, 48, 27], [12, 15, 3, 26, 3, 1, 4, 7, 105, 10], [0, 4, 0, 49, 3, 0, 1, 7, 35, 92]], "size": 1903}, "training_examples_per_second": 263500.4442043192, "process_peak_rss_kib": 1050084}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:12:39Z

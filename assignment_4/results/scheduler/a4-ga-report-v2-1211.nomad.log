@@ -1,0 +1,20 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:18:36Z
++ hostname
+7924198115d8
++ printf 'Nomad allocation %s\n' e19b715f-edbd-0a5e-6a99-68db40ad1e17
+Nomad allocation e19b715f-edbd-0a5e-6a99-68db40ad1e17
++ uname -a
+Linux 7924198115d8 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run plots
++ /opt/tljh/user/bin/python -u -m part1 plots --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run report
++ /opt/tljh/user/bin/python -u -m part1 report --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ run audit
++ /opt/tljh/user/bin/python -u -m part1 audit --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:18:38Z

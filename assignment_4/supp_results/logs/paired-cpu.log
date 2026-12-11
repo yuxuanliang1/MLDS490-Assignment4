@@ -1,0 +1,31 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:25:53Z
++ hostname
+c69a97e54db3
++ printf 'Nomad allocation %s\n' ee60ac37-97df-4bbf-bc28-6fed1daee0fe
+Nomad allocation ee60ac37-97df-4bbf-bc28-6fed1daee0fe
++ uname -a
+Linux c69a97e54db3 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ [[ cpu == cpu ]]
++ /opt/tljh/user/bin/python -u -m part2.supplement paired --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results
+{"seed": 49004, "pair": [16, "sigmoid"], "epoch8_score": 0.8957625010244256, "epochs": 174, "updates": 82824, "stop_reason": "plateau", "score": 0.9634895597842885, "capped_score": null, "seconds": 25.289185762871057}
+{"seed": 49004, "pair": [16, "relu"], "epoch8_score": 0.9504720886829118, "epochs": 69, "updates": 32844, "stop_reason": "plateau", "score": 0.9627094536194194, "capped_score": null, "seconds": 9.980407503899187}
+{"seed": 49004, "pair": [176, "relu"], "epoch8_score": 0.8673357730026364, "epochs": 255, "updates": 11220, "stop_reason": "plateau", "score": 0.96102128722062, "capped_score": null, "seconds": 6.541791757568717}
+{"seed": 49014, "pair": [16, "sigmoid"], "epoch8_score": 0.8936269264237666, "epochs": 174, "updates": 82824, "stop_reason": "plateau", "score": 0.9603996903148252, "capped_score": null, "seconds": 25.21041974099353}
+{"seed": 49014, "pair": [16, "relu"], "epoch8_score": 0.9498612204303372, "epochs": 67, "updates": 31892, "stop_reason": "plateau", "score": 0.9664682011616306, "capped_score": null, "seconds": 9.70917880302295}
+{"seed": 49014, "pair": [176, "relu"], "epoch8_score": 0.8626523254521569, "epochs": 265, "updates": 11660, "stop_reason": "plateau", "score": 0.9558545950384907, "capped_score": null, "seconds": 6.728276705835015}
+{"seed": 49024, "pair": [16, "sigmoid"], "epoch8_score": 0.8938419458950138, "epochs": 173, "updates": 82348, "stop_reason": "plateau", "score": 0.9616095321758763, "capped_score": null, "seconds": 25.156218914315104}
+{"seed": 49024, "pair": [16, "relu"], "epoch8_score": 0.9413226960430997, "epochs": 67, "updates": 31892, "stop_reason": "plateau", "score": 0.9580193487800175, "capped_score": null, "seconds": 9.704375123605132}
+{"seed": 49024, "pair": [176, "relu"], "epoch8_score": 0.862671836261511, "epochs": 254, "updates": 11176, "stop_reason": "plateau", "score": 0.9556060674314096, "capped_score": null, "seconds": 6.414648489095271}
+{"seed": 49034, "pair": [16, "sigmoid"], "epoch8_score": 0.8938099262873672, "epochs": 177, "updates": 84252, "stop_reason": "plateau", "score": 0.9624414175385239, "capped_score": null, "seconds": 25.674359552096575}
+{"seed": 49034, "pair": [16, "relu"], "epoch8_score": 0.9469300274068436, "epochs": 66, "updates": 31416, "stop_reason": "plateau", "score": 0.9603524636798643, "capped_score": null, "seconds": 9.56687806127593}
+{"seed": 49034, "pair": [176, "relu"], "epoch8_score": 0.8664599130966346, "epochs": 253, "updates": 11132, "stop_reason": "plateau", "score": 0.957145892850022, "capped_score": null, "seconds": 6.38408889202401}
+{"seed": 49044, "pair": [16, "sigmoid"], "epoch8_score": 0.8940731799888333, "epochs": 177, "updates": 84252, "stop_reason": "plateau", "score": 0.9575434029248406, "capped_score": null, "seconds": 25.522346410900354}
+{"seed": 49044, "pair": [16, "relu"], "epoch8_score": 0.9445543429062878, "epochs": 66, "updates": 31416, "stop_reason": "plateau", "score": 0.9617304061668177, "capped_score": null, "seconds": 9.504551379010081}
+{"seed": 49044, "pair": [176, "relu"], "epoch8_score": 0.8627115453906594, "epochs": 265, "updates": 11660, "stop_reason": "plateau", "score": 0.9542968205558138, "capped_score": null, "seconds": 6.723779981955886}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:29:28Z

@@ -1,0 +1,74 @@
+{
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 inspect --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "d008f4e269e2",
+    "allocation": "c8b02715-9c1b-30b2-891c-ad5f10a486d6",
+    "visible_devices": null,
+    "nvidia_visible_devices": null
+  },
+  "raw": {
+    "images": {
+      "shape": [
+        9517,
+        28,
+        28
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "labels": {
+      "shape": [
+        9517
+      ],
+      "dtype": "int32",
+      "min": 0,
+      "max": 9
+    },
+    "class_counts": [
+      999,
+      1094,
+      904,
+      1015,
+      897,
+      819,
+      907,
+      997,
+      930,
+      955
+    ]
+  },
+  "fitting_size": 7614,
+  "validation_size": 1903,
+  "fitting_counts": [
+    799,
+    875,
+    723,
+    812,
+    718,
+    655,
+    726,
+    798,
+    744,
+    764
+  ],
+  "validation_counts": [
+    200,
+    219,
+    181,
+    203,
+    179,
+    164,
+    181,
+    199,
+    186,
+    191
+  ],
+  "pixel_divisor": 1.0,
+  "fitting_pixel_range": [
+    0.0,
+    1.0
+  ],
+  "fitting_border_mean_scaled": 0.9999995374114276,
+  "invert_pixels": true
+}

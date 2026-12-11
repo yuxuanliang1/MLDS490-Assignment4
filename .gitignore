@@ -1,0 +1,30 @@
+# Course inputs and local reproductions
+/Assignment3-data/
+/Assignment4-data/
+/references/
+/assignment_4/data/
+/assignment_4/reference/
+/a4-replay.*/
+/report.zip
+
+# Generated drafts and local report builds
+/assignment_4/results/report/
+/assignment_4/bo_results/report/
+/assignment_4/cap_results/latex_qa/
+/report/*.aux
+/report/*.fdb_latexmk
+/report/*.fls
+/report/*.log
+/report/*.out
+/report/*.synctex.gz
+/report/*.toc
+
+# Local environments and credentials
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+.aws/
+.ssh/

@@ -1,0 +1,38 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:57:52Z
++ hostname
+f91347702e8c
++ printf 'Nomad allocation %s\n' 8abd2847-1185-f16e-17c0-f5c5cd46ccb0
+Nomad allocation 8abd2847-1185-f16e-17c0-f5c5cd46ccb0
++ uname -a
+Linux f91347702e8c 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run pilot
++ /opt/tljh/user/bin/python -u -m part2 pilot --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+{'pair': [16, 'relu'], 'epochs': 384, 'updates': 182784, 'stop_reason': 'unresolved_at_hard_cap', 'score': None, 'seconds': 41.32985383691266, 'peak_rss_kib': 1049756}
+{'pair': [96, 'tanh'], 'epochs': 384, 'updates': 30720, 'stop_reason': 'unresolved_at_hard_cap', 'score': None, 'seconds': 10.345530743245035, 'peak_rss_kib': 1049756}
+{'pair': [1024, 'sigmoid'], 'epochs': 176, 'updates': 1408, 'stop_reason': 'plateau', 'score': 0.8511986173629676, 'seconds': 2.065552773885429, 'peak_rss_kib': 1049756}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:58:49Z
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:00:48Z
++ hostname
+b4760ea71334
++ printf 'Nomad allocation %s\n' 23c3ce98-a1ac-2ffc-3eea-34881338d690
+Nomad allocation 23c3ce98-a1ac-2ffc-3eea-34881338d690
++ uname -a
+Linux b4760ea71334 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run pilot
++ /opt/tljh/user/bin/python -u -m part2 pilot --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+{'pair': [16, 'relu'], 'epochs': 69, 'updates': 32844, 'stop_reason': 'plateau', 'score': 0.9627094536194194, 'seconds': 13.260062624234706, 'peak_rss_kib': 1033748}
+{'pair': [96, 'tanh'], 'epochs': 227, 'updates': 18160, 'stop_reason': 'plateau', 'score': 0.9555888929978595, 'seconds': 11.00794576620683, 'peak_rss_kib': 1033748}
+{'pair': [1024, 'sigmoid'], 'epochs': 176, 'updates': 1408, 'stop_reason': 'plateau', 'score': 0.8511986173629676, 'seconds': 3.813565561082214, 'peak_rss_kib': 1033748}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:01:19Z

@@ -1,0 +1,35 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:27:44Z
++ hostname
+fceb67142e98
++ printf 'Nomad allocation %s\n' 42394b6f-bfd1-3290-c7ff-f9dcf7ec3135
+Nomad allocation 42394b6f-bfd1-3290-c7ff-f9dcf7ec3135
++ uname -a
+Linux fceb67142e98 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ [[ cpu == cpu ]]
++ /opt/tljh/user/bin/python -u -m part2.supplement review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:50: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+{"pair": [16, "relu"], "status": "failed_nonfinite", "failure": {"stage": "training_loss", "epoch": 1, "updates": 2, "message": "Non-finite value during training_loss, epoch=1, updates=2"}, "execution": {"command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results", "hostname": "fceb67142e98", "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135", "visible_devices": null, "nvidia_visible_devices": null}}
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:50: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Start trial 01: [16, 'relu'] (initial)
+{"trial": 1, "source": "initial", "pair": [16, "relu"], "epochs": 1, "updates": 2, "stop_reason": "failed_nonfinite", "seconds": 0.0015579150058329105, "score": null, "capped_score": null, "running_best": null, "fit_starts": 1, "proposal_seconds": 3.1748786568641663e-06, "failure": {"stage": "training_loss", "epoch": 1, "updates": 2, "message": "Non-finite value during training_loss, epoch=1, updates=2"}}
+Start trial 02: [64, 'sigmoid'] (initial)
+{"trial": 2, "source": "initial", "pair": [64, "sigmoid"], "epochs": 0, "updates": 0, "stop_reason": "valid_zero_control", "seconds": 0.0, "score": 0.0, "capped_score": null, "running_best": 0.0, "fit_starts": 1, "proposal_seconds": 3.145076334476471e-06}
+{"pair": [16, "relu"], "status": "failed_nonfinite", "failure": {"stage": "evaluation_logits", "epoch": 8, "updates": 16, "message": "Non-finite value during evaluation_logits, epoch=8, updates=16"}, "execution": {"command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results", "hostname": "fceb67142e98", "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135", "visible_devices": null, "nvidia_visible_devices": null}}
+Start trial 01: [16, 'relu'] (initial)
+{"trial": 1, "source": "initial", "pair": [16, "relu"], "epochs": 2, "updates": 4, "stop_reason": "failed_nonfinite", "seconds": 0.0024237139150500298, "score": null, "capped_score": null, "running_best": null, "fit_starts": 1, "proposal_seconds": 1.6316771507263184e-06, "failure": {"stage": "evaluation_logits", "epoch": 2, "updates": 4, "message": "Non-finite value during evaluation_logits, epoch=2, updates=4"}}
+Start trial 02: [64, 'sigmoid'] (initial)
+{"trial": 2, "source": "initial", "pair": [64, "sigmoid"], "epochs": 0, "updates": 0, "stop_reason": "valid_zero_control", "seconds": 0.0, "score": 0.0, "capped_score": null, "running_best": 0.0, "fit_starts": 1, "proposal_seconds": 2.24309042096138e-06}
+{"pair": [16, "relu"], "status": "failed_nonfinite", "failure": {"stage": "objective_score", "epoch": 8, "updates": 16, "message": "Non-finite value during objective_score, epoch=8, updates=16"}, "execution": {"command": "/opt/tljh/user/bin/python -m part1 review --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --bo /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/supp_results", "hostname": "fceb67142e98", "allocation": "42394b6f-bfd1-3290-c7ff-f9dcf7ec3135", "visible_devices": null, "nvidia_visible_devices": null}}
+Start trial 01: [16, 'relu'] (initial)
+{"trial": 1, "source": "initial", "pair": [16, "relu"], "epochs": 2, "updates": 4, "stop_reason": "failed_nonfinite", "seconds": 2.580927684903145e-05, "score": null, "capped_score": null, "running_best": null, "fit_starts": 1, "proposal_seconds": 1.7820857465267181e-06, "failure": {"stage": "objective_score", "epoch": 2, "updates": 4, "message": "Non-finite value during objective_score, epoch=2, updates=4"}}
+Start trial 02: [64, 'sigmoid'] (initial)
+{"trial": 2, "source": "initial", "pair": [64, "sigmoid"], "epochs": 0, "updates": 0, "stop_reason": "valid_zero_control", "seconds": 0.0, "score": 0.0, "capped_score": null, "running_best": 0.0, "fit_starts": 1, "proposal_seconds": 1.882202923297882e-06}
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T08:27:49Z

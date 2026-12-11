@@ -1,0 +1,206 @@
+{
+  "selected": {
+    "trial": 9,
+    "pair": [
+      16,
+      "sigmoid"
+    ],
+    "score": 0.9634895597842885,
+    "epochs": 174,
+    "updates": 82824
+  },
+  "metrics": {
+    "macro_f1": 0.9286705013575014,
+    "per_class_f1": [
+      0.9569377990430622,
+      0.9316239316239316,
+      0.9224137931034483,
+      0.9238095238095239,
+      0.9052631578947369,
+      0.896969696969697,
+      0.9665071770334929,
+      0.9396551724137931,
+      0.9130434782608695,
+      0.93048128342246
+    ],
+    "confusion_matrix": [
+      [
+        100,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        109,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        107,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        97,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        86,
+        2,
+        0,
+        1,
+        4,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        0,
+        74,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        101,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        109,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        105,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        1,
+        87
+      ]
+    ],
+    "size": 1049
+  },
+  "dataset": {
+    "images": {
+      "shape": [
+        1049,
+        28,
+        28
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "labels": {
+      "shape": [
+        1049
+      ],
+      "dtype": "int32",
+      "min": 0,
+      "max": 9
+    },
+    "class_counts": [
+      103,
+      114,
+      118,
+      101,
+      100,
+      85,
+      105,
+      114,
+      115,
+      94
+    ]
+  },
+  "test_source_sha256": {
+    "test_data.npy": "0df3082c14f7b62f6f5a264181fd7a243533f9463562f5986addf2f80b4060b2"
+  },
+  "refit_sha256": "d1810e19813c6d3d19fd1f904bc1a2c190a64bc70d934a950e727d7f047a81b8",
+  "checkpoint_sha256": "092176ac910190a656704294825f51f2794f4a186bc1cd97bc9879c6dc5a3433",
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 test --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu",
+    "hostname": "38af078044cc",
+    "allocation": "83d53dfa-f52b-2690-8ed5-65efeaf62f3e",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "bayesian-optimization": "3.4.0",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  }
+}

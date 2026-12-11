@@ -1,0 +1,12 @@
+{
+  "paired_initialization_seeds": [49004, 49014, 49024, 49034, 49044],
+  "official_seed": 49004,
+  "shuffle_seed": 49005,
+  "pairs": [[16, "sigmoid"], [16, "relu"], [176, "relu"]],
+  "early_epoch": 8,
+  "random_search_seeds": [49101, 49102, 49103],
+  "random_search_unique_budget": 46,
+  "random_prefixes": [12, 24, 36, 46],
+  "relu_cluster_min": 512,
+  "relu_cluster_max": 524
+}

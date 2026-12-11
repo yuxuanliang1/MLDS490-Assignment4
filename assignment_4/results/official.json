@@ -1,0 +1,34 @@
+{
+  "settings": {
+    "split_seed": 490,
+    "ga": {
+      "seed": 49001,
+      "population_size": 12,
+      "offspring": 4,
+      "generations": 12,
+      "batch_mutation": 0.35,
+      "activation_mutation": 0.25
+    },
+    "candidate": {
+      "epochs": 8,
+      "seed": 49004,
+      "hidden": 64,
+      "learning_rate": 0.1,
+      "eval_batch": 2048
+    },
+    "refit_epochs": 16
+  },
+  "device": "cpu",
+  "pilot_sha256": "51c91ed93561ea44955e5c3ea5a3f1717d07341983b10364e4c06595fa2c44c8",
+  "split_sha256": "aef0df9b7aabf9761a6433cf473af27dbceaa2fc624b22ca3018bf419730d4bd",
+  "worst_pilot_extrapolation_seconds": 67.32577409595251,
+  "decision": "Keep proposed budgets when all pilot endpoints finish and the worst measured per-epoch time times the full attempt budget extrapolates to 30 minutes or less.",
+  "frozen_at_utc": "2026-12-11T06:12:59.426682+00:00",
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 freeze --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "21f6fd7e720a",
+    "allocation": "54ed53d4-6246-d167-bb03-f29b81e6d96b",
+    "visible_devices": null,
+    "nvidia_visible_devices": null
+  }
+}

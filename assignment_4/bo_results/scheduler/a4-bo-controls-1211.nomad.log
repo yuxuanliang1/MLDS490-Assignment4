@@ -1,0 +1,46 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:00:48Z
++ hostname
+e2db2b1d071d
++ printf 'Nomad allocation %s\n' a7585dd7-ffa6-426d-4340-ec0ad95f0f86
+Nomad allocation a7585dd7-ffa6-426d-4340-ec0ad95f0f86
++ uname -a
+Linux e2db2b1d071d 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run controls
++ /opt/tljh/user/bin/python -u -m part2 controls --ga /nfs/home/fqu0882/mlds490/assignment4-20261211/results --data /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/bo_results --device cpu
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 910: BO gap 0.000357, random gap 0.028654
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 911: BO gap 0.000228, random gap 0.049865
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 912: BO gap 0.000357, random gap 0.081313
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 913: BO gap 0.000357, random gap 0.006830
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 914: BO gap 0.000514, random gap 0.044159
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 915: BO gap 0.000357, random gap 0.028654
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 916: BO gap 0.000357, random gap 0.051328
+/nfs/home/fqu0882/mlds490/assignment4-20261211/part2/driver.py:49: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  model = BayesianOptimization(f=None, pbounds=PBOUNDS, acquisition_function=ei,
+Synthetic seed 917: BO gap 0.000514, random gap 0.133965
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T07:00:52Z

@@ -1,0 +1,2441 @@
+{
+  "algorithm": {
+    "roulette": [
+      {
+        "scores": [
+          0,
+          0.25,
+          0.75
+        ],
+        "seed": 2201,
+        "counts": [
+          0,
+          14883,
+          45117
+        ],
+        "empirical": [
+          0.0,
+          0.24805,
+          0.75195
+        ],
+        "theoretical": [
+          0,
+          0.25,
+          0.75
+        ],
+        "max_error": 0.0019500000000000073,
+        "identical_parent_pairs": 18827,
+        "matched": true
+      },
+      {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "seed": 2202,
+        "counts": [
+          20034,
+          20066,
+          19900
+        ],
+        "empirical": [
+          0.3339,
+          0.33443333333333336,
+          0.33166666666666667
+        ],
+        "theoretical": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "max_error": 0.0016666666666666496,
+        "identical_parent_pairs": 9946,
+        "matched": true
+      },
+      {
+        "scores": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "seed": 2203,
+        "counts": [
+          20097,
+          19847,
+          20056
+        ],
+        "empirical": [
+          0.33495,
+          0.3307833333333333,
+          0.33426666666666666
+        ],
+        "theoretical": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "max_error": 0.0025499999999999967,
+        "identical_parent_pairs": 10155,
+        "matched": true
+      }
+    ],
+    "draws": 60000,
+    "tolerance": 0.01,
+    "age": {
+      "expected": {
+        "evicted": [
+          0,
+          1
+        ],
+        "survivors": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ages": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "final_winner": 2,
+        "history_winner": 0
+      },
+      "observed": {
+        "evicted": [
+          0,
+          1
+        ],
+        "survivors": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "ages": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "final_winner": 2,
+        "history_winner": 0
+      },
+      "matched": true,
+      "incumbents": [
+        {
+          "id": 0,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.99,
+          "birth": 0,
+          "parents": null,
+          "age": 1
+        },
+        {
+          "id": 1,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.35,
+          "birth": 0,
+          "parents": null,
+          "age": 1
+        },
+        {
+          "id": 2,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.75,
+          "birth": 0,
+          "parents": null,
+          "age": 1
+        },
+        {
+          "id": 3,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.75,
+          "birth": 1,
+          "parents": null,
+          "age": 0
+        }
+      ],
+      "offspring": [
+        {
+          "id": 4,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.2,
+          "birth": 2,
+          "parents": [
+            0,
+            0
+          ],
+          "age": 0
+        },
+        {
+          "id": 5,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.3,
+          "birth": 2,
+          "parents": [
+            0,
+            0
+          ],
+          "age": 0
+        }
+      ]
+    },
+    "crossover": {
+      "parents": [
+        [
+          16,
+          "relu"
+        ],
+        [
+          1024,
+          "sigmoid"
+        ]
+      ],
+      "observed": [
+        [
+          16,
+          "sigmoid"
+        ],
+        [
+          1024,
+          "relu"
+        ]
+      ],
+      "expected": [
+        [
+          16,
+          "sigmoid"
+        ],
+        [
+          1024,
+          "relu"
+        ]
+      ],
+      "identical_parent_observed": [
+        [
+          16,
+          "relu"
+        ],
+        [
+          16,
+          "relu"
+        ]
+      ],
+      "matched": true
+    },
+    "forced_resets": {
+      "observed": [
+        [
+          16,
+          "tanh"
+        ],
+        [
+          1024,
+          "tanh"
+        ]
+      ],
+      "expected": [
+        [
+          16,
+          "tanh"
+        ],
+        [
+          1024,
+          "tanh"
+        ]
+      ],
+      "matched": true
+    },
+    "duplicates": {
+      "seed": 2204,
+      "fitness_calls": 1,
+      "population": [
+        {
+          "id": 2,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.5,
+          "birth": 0,
+          "parents": null,
+          "age": 1
+        },
+        {
+          "id": 3,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.5,
+          "birth": 0,
+          "parents": null,
+          "age": 1
+        },
+        {
+          "id": 4,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.5,
+          "birth": 1,
+          "parents": [
+            3,
+            3
+          ],
+          "age": 0
+        },
+        {
+          "id": 5,
+          "batch_size": 64,
+          "activation": "relu",
+          "fitness": 0.5,
+          "birth": 1,
+          "parents": [
+            3,
+            3
+          ],
+          "age": 0
+        }
+      ],
+      "mean": 0.5,
+      "max": 0.5,
+      "matched": true
+    }
+  },
+  "objective": {
+    "optimum": [
+      317,
+      "tanh"
+    ],
+    "optimum_fitness": 1.0,
+    "enumerated": 3027,
+    "settings": {
+      "population_size": 12,
+      "offspring": 4,
+      "generations": 12,
+      "batch_mutation": 0.35,
+      "activation_mutation": 0.25
+    },
+    "rows": [
+      {
+        "seed": 410,
+        "initial_seed": 10410,
+        "initial": [
+          [
+            434,
+            "sigmoid"
+          ],
+          [
+            595,
+            "relu"
+          ],
+          [
+            148,
+            "sigmoid"
+          ],
+          [
+            342,
+            "relu"
+          ],
+          [
+            140,
+            "sigmoid"
+          ],
+          [
+            38,
+            "relu"
+          ],
+          [
+            840,
+            "sigmoid"
+          ],
+          [
+            1022,
+            "sigmoid"
+          ],
+          [
+            794,
+            "sigmoid"
+          ],
+          [
+            797,
+            "relu"
+          ],
+          [
+            407,
+            "sigmoid"
+          ],
+          [
+            40,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.41220703125,
+        "best_gap": 0.31220703125000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 342,
+          "activation": "relu",
+          "fitness": 0.58779296875,
+          "birth": 10,
+          "parents": [
+            36,
+            42
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 15,
+          "batch_size": 342,
+          "activation": "sigmoid",
+          "fitness": 0.68779296875,
+          "birth": 1,
+          "parents": [
+            0,
+            3
+          ],
+          "age": 11
+        },
+        "unique_evaluated": 17
+      },
+      {
+        "seed": 410,
+        "initial_seed": 10410,
+        "initial": [
+          [
+            434,
+            "sigmoid"
+          ],
+          [
+            595,
+            "relu"
+          ],
+          [
+            148,
+            "sigmoid"
+          ],
+          [
+            342,
+            "relu"
+          ],
+          [
+            140,
+            "sigmoid"
+          ],
+          [
+            38,
+            "relu"
+          ],
+          [
+            840,
+            "sigmoid"
+          ],
+          [
+            1022,
+            "sigmoid"
+          ],
+          [
+            794,
+            "sigmoid"
+          ],
+          [
+            797,
+            "relu"
+          ],
+          [
+            407,
+            "sigmoid"
+          ],
+          [
+            40,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.0439453125,
+        "best_gap": 0.0439453125,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 407,
+          "activation": "tanh",
+          "fitness": 0.9560546875,
+          "birth": 10,
+          "parents": [
+            44,
+            44
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 32,
+          "batch_size": 407,
+          "activation": "tanh",
+          "fitness": 0.9560546875,
+          "birth": 6,
+          "parents": [
+            22,
+            31
+          ],
+          "age": 6
+        },
+        "unique_evaluated": 40
+      },
+      {
+        "seed": 411,
+        "initial_seed": 10411,
+        "initial": [
+          [
+            69,
+            "sigmoid"
+          ],
+          [
+            883,
+            "sigmoid"
+          ],
+          [
+            654,
+            "relu"
+          ],
+          [
+            981,
+            "relu"
+          ],
+          [
+            32,
+            "relu"
+          ],
+          [
+            41,
+            "sigmoid"
+          ],
+          [
+            681,
+            "sigmoid"
+          ],
+          [
+            668,
+            "relu"
+          ],
+          [
+            680,
+            "sigmoid"
+          ],
+          [
+            1013,
+            "relu"
+          ],
+          [
+            470,
+            "sigmoid"
+          ],
+          [
+            265,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.47138671875000004,
+        "best_gap": 0.32539062500000004,
+        "final_winner": {
+          "id": 49,
+          "batch_size": 668,
+          "activation": "sigmoid",
+          "fitness": 0.52861328125,
+          "birth": 10,
+          "parents": [
+            39,
+            46
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 11,
+          "batch_size": 265,
+          "activation": "sigmoid",
+          "fitness": 0.674609375,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 18
+      },
+      {
+        "seed": 411,
+        "initial_seed": 10411,
+        "initial": [
+          [
+            69,
+            "sigmoid"
+          ],
+          [
+            883,
+            "sigmoid"
+          ],
+          [
+            654,
+            "relu"
+          ],
+          [
+            981,
+            "relu"
+          ],
+          [
+            32,
+            "relu"
+          ],
+          [
+            41,
+            "sigmoid"
+          ],
+          [
+            681,
+            "sigmoid"
+          ],
+          [
+            668,
+            "relu"
+          ],
+          [
+            680,
+            "sigmoid"
+          ],
+          [
+            1013,
+            "relu"
+          ],
+          [
+            470,
+            "sigmoid"
+          ],
+          [
+            265,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.0380859375,
+        "best_gap": 0.0380859375,
+        "final_winner": {
+          "id": 55,
+          "batch_size": 395,
+          "activation": "tanh",
+          "fitness": 0.9619140625,
+          "birth": 11,
+          "parents": [
+            46,
+            47
+          ],
+          "age": 1
+        },
+        "historical_best": {
+          "id": 55,
+          "batch_size": 395,
+          "activation": "tanh",
+          "fitness": 0.9619140625,
+          "birth": 11,
+          "parents": [
+            46,
+            47
+          ],
+          "age": 1
+        },
+        "unique_evaluated": 34
+      },
+      {
+        "seed": 412,
+        "initial_seed": 10412,
+        "initial": [
+          [
+            710,
+            "sigmoid"
+          ],
+          [
+            837,
+            "relu"
+          ],
+          [
+            417,
+            "relu"
+          ],
+          [
+            948,
+            "relu"
+          ],
+          [
+            577,
+            "relu"
+          ],
+          [
+            591,
+            "sigmoid"
+          ],
+          [
+            419,
+            "sigmoid"
+          ],
+          [
+            272,
+            "sigmoid"
+          ],
+          [
+            598,
+            "relu"
+          ],
+          [
+            1013,
+            "sigmoid"
+          ],
+          [
+            736,
+            "relu"
+          ],
+          [
+            1014,
+            "relu"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.32197265625000004,
+        "best_gap": 0.32197265625000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 272,
+          "activation": "sigmoid",
+          "fitness": 0.67802734375,
+          "birth": 10,
+          "parents": [
+            44,
+            36
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 7,
+          "batch_size": 272,
+          "activation": "sigmoid",
+          "fitness": 0.67802734375,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 18
+      },
+      {
+        "seed": 412,
+        "initial_seed": 10412,
+        "initial": [
+          [
+            710,
+            "sigmoid"
+          ],
+          [
+            837,
+            "relu"
+          ],
+          [
+            417,
+            "relu"
+          ],
+          [
+            948,
+            "relu"
+          ],
+          [
+            577,
+            "relu"
+          ],
+          [
+            591,
+            "sigmoid"
+          ],
+          [
+            419,
+            "sigmoid"
+          ],
+          [
+            272,
+            "sigmoid"
+          ],
+          [
+            598,
+            "relu"
+          ],
+          [
+            1013,
+            "sigmoid"
+          ],
+          [
+            736,
+            "relu"
+          ],
+          [
+            1014,
+            "relu"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.013671875,
+        "best_gap": 0.013671875,
+        "final_winner": {
+          "id": 53,
+          "batch_size": 289,
+          "activation": "tanh",
+          "fitness": 0.986328125,
+          "birth": 11,
+          "parents": [
+            51,
+            40
+          ],
+          "age": 1
+        },
+        "historical_best": {
+          "id": 33,
+          "batch_size": 289,
+          "activation": "tanh",
+          "fitness": 0.986328125,
+          "birth": 6,
+          "parents": [
+            24,
+            21
+          ],
+          "age": 6
+        },
+        "unique_evaluated": 42
+      },
+      {
+        "seed": 413,
+        "initial_seed": 10413,
+        "initial": [
+          [
+            377,
+            "sigmoid"
+          ],
+          [
+            501,
+            "sigmoid"
+          ],
+          [
+            817,
+            "relu"
+          ],
+          [
+            253,
+            "relu"
+          ],
+          [
+            441,
+            "relu"
+          ],
+          [
+            93,
+            "sigmoid"
+          ],
+          [
+            106,
+            "relu"
+          ],
+          [
+            743,
+            "relu"
+          ],
+          [
+            308,
+            "relu"
+          ],
+          [
+            576,
+            "relu"
+          ],
+          [
+            671,
+            "relu"
+          ],
+          [
+            993,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.32929687500000004,
+        "best_gap": 0.32929687500000004,
+        "final_winner": {
+          "id": 49,
+          "batch_size": 377,
+          "activation": "sigmoid",
+          "fitness": 0.670703125,
+          "birth": 10,
+          "parents": [
+            47,
+            42
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 0,
+          "batch_size": 377,
+          "activation": "sigmoid",
+          "fitness": 0.670703125,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 16
+      },
+      {
+        "seed": 413,
+        "initial_seed": 10413,
+        "initial": [
+          [
+            377,
+            "sigmoid"
+          ],
+          [
+            501,
+            "sigmoid"
+          ],
+          [
+            817,
+            "relu"
+          ],
+          [
+            253,
+            "relu"
+          ],
+          [
+            441,
+            "relu"
+          ],
+          [
+            93,
+            "sigmoid"
+          ],
+          [
+            106,
+            "relu"
+          ],
+          [
+            743,
+            "relu"
+          ],
+          [
+            308,
+            "relu"
+          ],
+          [
+            576,
+            "relu"
+          ],
+          [
+            671,
+            "relu"
+          ],
+          [
+            993,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.0078125,
+        "best_gap": 0.0078125,
+        "final_winner": {
+          "id": 58,
+          "batch_size": 301,
+          "activation": "tanh",
+          "fitness": 0.9921875,
+          "birth": 12,
+          "parents": [
+            53,
+            48
+          ],
+          "age": 0
+        },
+        "historical_best": {
+          "id": 58,
+          "batch_size": 301,
+          "activation": "tanh",
+          "fitness": 0.9921875,
+          "birth": 12,
+          "parents": [
+            53,
+            48
+          ],
+          "age": 0
+        },
+        "unique_evaluated": 43
+      },
+      {
+        "seed": 414,
+        "initial_seed": 10414,
+        "initial": [
+          [
+            147,
+            "relu"
+          ],
+          [
+            850,
+            "relu"
+          ],
+          [
+            510,
+            "sigmoid"
+          ],
+          [
+            287,
+            "relu"
+          ],
+          [
+            459,
+            "relu"
+          ],
+          [
+            580,
+            "relu"
+          ],
+          [
+            207,
+            "relu"
+          ],
+          [
+            980,
+            "sigmoid"
+          ],
+          [
+            613,
+            "relu"
+          ],
+          [
+            420,
+            "sigmoid"
+          ],
+          [
+            994,
+            "relu"
+          ],
+          [
+            839,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.45029296875,
+        "best_gap": 0.35029296875000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 420,
+          "activation": "relu",
+          "fitness": 0.54970703125,
+          "birth": 10,
+          "parents": [
+            47,
+            44
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 9,
+          "batch_size": 420,
+          "activation": "sigmoid",
+          "fitness": 0.64970703125,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 15
+      },
+      {
+        "seed": 414,
+        "initial_seed": 10414,
+        "initial": [
+          [
+            147,
+            "relu"
+          ],
+          [
+            850,
+            "relu"
+          ],
+          [
+            510,
+            "sigmoid"
+          ],
+          [
+            287,
+            "relu"
+          ],
+          [
+            459,
+            "relu"
+          ],
+          [
+            580,
+            "relu"
+          ],
+          [
+            207,
+            "relu"
+          ],
+          [
+            980,
+            "sigmoid"
+          ],
+          [
+            613,
+            "relu"
+          ],
+          [
+            420,
+            "sigmoid"
+          ],
+          [
+            994,
+            "relu"
+          ],
+          [
+            839,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.02880859375,
+        "best_gap": 0.0009765625,
+        "final_winner": {
+          "id": 53,
+          "batch_size": 258,
+          "activation": "tanh",
+          "fitness": 0.97119140625,
+          "birth": 11,
+          "parents": [
+            42,
+            50
+          ],
+          "age": 1
+        },
+        "historical_best": {
+          "id": 43,
+          "batch_size": 315,
+          "activation": "tanh",
+          "fitness": 0.9990234375,
+          "birth": 8,
+          "parents": [
+            33,
+            35
+          ],
+          "age": 4
+        },
+        "unique_evaluated": 45
+      },
+      {
+        "seed": 415,
+        "initial_seed": 10415,
+        "initial": [
+          [
+            51,
+            "relu"
+          ],
+          [
+            725,
+            "sigmoid"
+          ],
+          [
+            962,
+            "relu"
+          ],
+          [
+            409,
+            "relu"
+          ],
+          [
+            757,
+            "relu"
+          ],
+          [
+            719,
+            "sigmoid"
+          ],
+          [
+            622,
+            "relu"
+          ],
+          [
+            938,
+            "sigmoid"
+          ],
+          [
+            1015,
+            "relu"
+          ],
+          [
+            399,
+            "sigmoid"
+          ],
+          [
+            695,
+            "relu"
+          ],
+          [
+            750,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.34492187500000004,
+        "best_gap": 0.34003906250000004,
+        "final_winner": {
+          "id": 49,
+          "batch_size": 409,
+          "activation": "sigmoid",
+          "fitness": 0.655078125,
+          "birth": 10,
+          "parents": [
+            37,
+            44
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 9,
+          "batch_size": 399,
+          "activation": "sigmoid",
+          "fitness": 0.6599609375,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 17
+      },
+      {
+        "seed": 415,
+        "initial_seed": 10415,
+        "initial": [
+          [
+            51,
+            "relu"
+          ],
+          [
+            725,
+            "sigmoid"
+          ],
+          [
+            962,
+            "relu"
+          ],
+          [
+            409,
+            "relu"
+          ],
+          [
+            757,
+            "relu"
+          ],
+          [
+            719,
+            "sigmoid"
+          ],
+          [
+            622,
+            "relu"
+          ],
+          [
+            938,
+            "sigmoid"
+          ],
+          [
+            1015,
+            "relu"
+          ],
+          [
+            399,
+            "sigmoid"
+          ],
+          [
+            695,
+            "relu"
+          ],
+          [
+            750,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.0029296875,
+        "best_gap": 0.0029296875,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 311,
+          "activation": "tanh",
+          "fitness": 0.9970703125,
+          "birth": 10,
+          "parents": [
+            46,
+            41
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 48,
+          "batch_size": 311,
+          "activation": "tanh",
+          "fitness": 0.9970703125,
+          "birth": 10,
+          "parents": [
+            46,
+            41
+          ],
+          "age": 2
+        },
+        "unique_evaluated": 51
+      },
+      {
+        "seed": 416,
+        "initial_seed": 10416,
+        "initial": [
+          [
+            343,
+            "sigmoid"
+          ],
+          [
+            137,
+            "relu"
+          ],
+          [
+            757,
+            "relu"
+          ],
+          [
+            726,
+            "sigmoid"
+          ],
+          [
+            797,
+            "relu"
+          ],
+          [
+            901,
+            "relu"
+          ],
+          [
+            70,
+            "relu"
+          ],
+          [
+            138,
+            "sigmoid"
+          ],
+          [
+            415,
+            "relu"
+          ],
+          [
+            887,
+            "relu"
+          ],
+          [
+            831,
+            "relu"
+          ],
+          [
+            734,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.38740234375000004,
+        "best_gap": 0.31269531250000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 138,
+          "activation": "sigmoid",
+          "fitness": 0.61259765625,
+          "birth": 10,
+          "parents": [
+            43,
+            47
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 0,
+          "batch_size": 343,
+          "activation": "sigmoid",
+          "fitness": 0.6873046875,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 16
+      },
+      {
+        "seed": 416,
+        "initial_seed": 10416,
+        "initial": [
+          [
+            343,
+            "sigmoid"
+          ],
+          [
+            137,
+            "relu"
+          ],
+          [
+            757,
+            "relu"
+          ],
+          [
+            726,
+            "sigmoid"
+          ],
+          [
+            797,
+            "relu"
+          ],
+          [
+            901,
+            "relu"
+          ],
+          [
+            70,
+            "relu"
+          ],
+          [
+            138,
+            "sigmoid"
+          ],
+          [
+            415,
+            "relu"
+          ],
+          [
+            887,
+            "relu"
+          ],
+          [
+            831,
+            "relu"
+          ],
+          [
+            734,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.08740234375,
+        "best_gap": 0.0478515625,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 138,
+          "activation": "tanh",
+          "fitness": 0.91259765625,
+          "birth": 10,
+          "parents": [
+            36,
+            36
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 23,
+          "batch_size": 415,
+          "activation": "tanh",
+          "fitness": 0.9521484375,
+          "birth": 3,
+          "parents": [
+            18,
+            16
+          ],
+          "age": 9
+        },
+        "unique_evaluated": 38
+      },
+      {
+        "seed": 417,
+        "initial_seed": 10417,
+        "initial": [
+          [
+            563,
+            "relu"
+          ],
+          [
+            734,
+            "sigmoid"
+          ],
+          [
+            56,
+            "sigmoid"
+          ],
+          [
+            846,
+            "relu"
+          ],
+          [
+            537,
+            "sigmoid"
+          ],
+          [
+            484,
+            "sigmoid"
+          ],
+          [
+            902,
+            "relu"
+          ],
+          [
+            685,
+            "relu"
+          ],
+          [
+            803,
+            "relu"
+          ],
+          [
+            119,
+            "relu"
+          ],
+          [
+            604,
+            "sigmoid"
+          ],
+          [
+            941,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.39667968750000004,
+        "best_gap": 0.38154296875000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 119,
+          "activation": "sigmoid",
+          "fitness": 0.6033203125,
+          "birth": 10,
+          "parents": [
+            47,
+            47
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 5,
+          "batch_size": 484,
+          "activation": "sigmoid",
+          "fitness": 0.61845703125,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 16
+      },
+      {
+        "seed": 417,
+        "initial_seed": 10417,
+        "initial": [
+          [
+            563,
+            "relu"
+          ],
+          [
+            734,
+            "sigmoid"
+          ],
+          [
+            56,
+            "sigmoid"
+          ],
+          [
+            846,
+            "relu"
+          ],
+          [
+            537,
+            "sigmoid"
+          ],
+          [
+            484,
+            "sigmoid"
+          ],
+          [
+            902,
+            "relu"
+          ],
+          [
+            685,
+            "relu"
+          ],
+          [
+            803,
+            "relu"
+          ],
+          [
+            119,
+            "relu"
+          ],
+          [
+            604,
+            "sigmoid"
+          ],
+          [
+            941,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.07080078125,
+        "best_gap": 0.07080078125,
+        "final_winner": {
+          "id": 59,
+          "batch_size": 172,
+          "activation": "tanh",
+          "fitness": 0.92919921875,
+          "birth": 12,
+          "parents": [
+            54,
+            46
+          ],
+          "age": 0
+        },
+        "historical_best": {
+          "id": 59,
+          "batch_size": 172,
+          "activation": "tanh",
+          "fitness": 0.92919921875,
+          "birth": 12,
+          "parents": [
+            54,
+            46
+          ],
+          "age": 0
+        },
+        "unique_evaluated": 44
+      },
+      {
+        "seed": 418,
+        "initial_seed": 10418,
+        "initial": [
+          [
+            699,
+            "sigmoid"
+          ],
+          [
+            653,
+            "relu"
+          ],
+          [
+            245,
+            "sigmoid"
+          ],
+          [
+            789,
+            "sigmoid"
+          ],
+          [
+            902,
+            "relu"
+          ],
+          [
+            794,
+            "relu"
+          ],
+          [
+            982,
+            "sigmoid"
+          ],
+          [
+            796,
+            "sigmoid"
+          ],
+          [
+            287,
+            "relu"
+          ],
+          [
+            604,
+            "relu"
+          ],
+          [
+            170,
+            "relu"
+          ],
+          [
+            289,
+            "relu"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.413671875,
+        "best_gap": 0.33515625000000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 289,
+          "activation": "relu",
+          "fitness": 0.586328125,
+          "birth": 10,
+          "parents": [
+            38,
+            42
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 2,
+          "batch_size": 245,
+          "activation": "sigmoid",
+          "fitness": 0.66484375,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 14
+      },
+      {
+        "seed": 418,
+        "initial_seed": 10418,
+        "initial": [
+          [
+            699,
+            "sigmoid"
+          ],
+          [
+            653,
+            "relu"
+          ],
+          [
+            245,
+            "sigmoid"
+          ],
+          [
+            789,
+            "sigmoid"
+          ],
+          [
+            902,
+            "relu"
+          ],
+          [
+            794,
+            "relu"
+          ],
+          [
+            982,
+            "sigmoid"
+          ],
+          [
+            796,
+            "sigmoid"
+          ],
+          [
+            287,
+            "relu"
+          ],
+          [
+            604,
+            "relu"
+          ],
+          [
+            170,
+            "relu"
+          ],
+          [
+            289,
+            "relu"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.03076171875,
+        "best_gap": 0.013671875,
+        "final_winner": {
+          "id": 51,
+          "batch_size": 254,
+          "activation": "tanh",
+          "fitness": 0.96923828125,
+          "birth": 10,
+          "parents": [
+            42,
+            36
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 16,
+          "batch_size": 289,
+          "activation": "tanh",
+          "fitness": 0.986328125,
+          "birth": 2,
+          "parents": [
+            11,
+            4
+          ],
+          "age": 10
+        },
+        "unique_evaluated": 36
+      },
+      {
+        "seed": 419,
+        "initial_seed": 10419,
+        "initial": [
+          [
+            749,
+            "relu"
+          ],
+          [
+            387,
+            "relu"
+          ],
+          [
+            420,
+            "sigmoid"
+          ],
+          [
+            966,
+            "relu"
+          ],
+          [
+            427,
+            "relu"
+          ],
+          [
+            230,
+            "sigmoid"
+          ],
+          [
+            535,
+            "sigmoid"
+          ],
+          [
+            962,
+            "relu"
+          ],
+          [
+            298,
+            "sigmoid"
+          ],
+          [
+            136,
+            "relu"
+          ],
+          [
+            346,
+            "sigmoid"
+          ],
+          [
+            1009,
+            "sigmoid"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.31416015625000004,
+        "best_gap": 0.30927734375000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 346,
+          "activation": "sigmoid",
+          "fitness": 0.68583984375,
+          "birth": 10,
+          "parents": [
+            37,
+            44
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 8,
+          "batch_size": 298,
+          "activation": "sigmoid",
+          "fitness": 0.69072265625,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 16
+      },
+      {
+        "seed": 419,
+        "initial_seed": 10419,
+        "initial": [
+          [
+            749,
+            "relu"
+          ],
+          [
+            387,
+            "relu"
+          ],
+          [
+            420,
+            "sigmoid"
+          ],
+          [
+            966,
+            "relu"
+          ],
+          [
+            427,
+            "relu"
+          ],
+          [
+            230,
+            "sigmoid"
+          ],
+          [
+            535,
+            "sigmoid"
+          ],
+          [
+            962,
+            "relu"
+          ],
+          [
+            298,
+            "sigmoid"
+          ],
+          [
+            136,
+            "relu"
+          ],
+          [
+            346,
+            "sigmoid"
+          ],
+          [
+            1009,
+            "sigmoid"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.00927734375,
+        "best_gap": 0.00634765625,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 298,
+          "activation": "tanh",
+          "fitness": 0.99072265625,
+          "birth": 10,
+          "parents": [
+            36,
+            39
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 41,
+          "batch_size": 304,
+          "activation": "tanh",
+          "fitness": 0.99365234375,
+          "birth": 8,
+          "parents": [
+            33,
+            32
+          ],
+          "age": 4
+        },
+        "unique_evaluated": 29
+      },
+      {
+        "seed": 420,
+        "initial_seed": 10420,
+        "initial": [
+          [
+            937,
+            "relu"
+          ],
+          [
+            757,
+            "sigmoid"
+          ],
+          [
+            272,
+            "sigmoid"
+          ],
+          [
+            772,
+            "relu"
+          ],
+          [
+            184,
+            "relu"
+          ],
+          [
+            642,
+            "sigmoid"
+          ],
+          [
+            618,
+            "relu"
+          ],
+          [
+            767,
+            "sigmoid"
+          ],
+          [
+            1012,
+            "relu"
+          ],
+          [
+            343,
+            "sigmoid"
+          ],
+          [
+            632,
+            "sigmoid"
+          ],
+          [
+            940,
+            "relu"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.31269531250000004,
+        "best_gap": 0.31269531250000004,
+        "final_winner": {
+          "id": 48,
+          "batch_size": 343,
+          "activation": "sigmoid",
+          "fitness": 0.6873046875,
+          "birth": 10,
+          "parents": [
+            47,
+            37
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 9,
+          "batch_size": 343,
+          "activation": "sigmoid",
+          "fitness": 0.6873046875,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 16
+      },
+      {
+        "seed": 420,
+        "initial_seed": 10420,
+        "initial": [
+          [
+            937,
+            "relu"
+          ],
+          [
+            757,
+            "sigmoid"
+          ],
+          [
+            272,
+            "sigmoid"
+          ],
+          [
+            772,
+            "relu"
+          ],
+          [
+            184,
+            "relu"
+          ],
+          [
+            642,
+            "sigmoid"
+          ],
+          [
+            618,
+            "relu"
+          ],
+          [
+            767,
+            "sigmoid"
+          ],
+          [
+            1012,
+            "relu"
+          ],
+          [
+            343,
+            "sigmoid"
+          ],
+          [
+            632,
+            "sigmoid"
+          ],
+          [
+            940,
+            "relu"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.01904296875,
+        "best_gap": 0.0126953125,
+        "final_winner": {
+          "id": 57,
+          "batch_size": 278,
+          "activation": "tanh",
+          "fitness": 0.98095703125,
+          "birth": 12,
+          "parents": [
+            54,
+            45
+          ],
+          "age": 0
+        },
+        "historical_best": {
+          "id": 27,
+          "batch_size": 343,
+          "activation": "tanh",
+          "fitness": 0.9873046875,
+          "birth": 4,
+          "parents": [
+            14,
+            21
+          ],
+          "age": 8
+        },
+        "unique_evaluated": 43
+      },
+      {
+        "seed": 421,
+        "initial_seed": 10421,
+        "initial": [
+          [
+            741,
+            "relu"
+          ],
+          [
+            929,
+            "sigmoid"
+          ],
+          [
+            774,
+            "sigmoid"
+          ],
+          [
+            219,
+            "relu"
+          ],
+          [
+            726,
+            "sigmoid"
+          ],
+          [
+            125,
+            "relu"
+          ],
+          [
+            17,
+            "sigmoid"
+          ],
+          [
+            36,
+            "sigmoid"
+          ],
+          [
+            77,
+            "sigmoid"
+          ],
+          [
+            471,
+            "sigmoid"
+          ],
+          [
+            471,
+            "sigmoid"
+          ],
+          [
+            717,
+            "relu"
+          ]
+        ],
+        "mutation": false,
+        "offspring_attempts": 48,
+        "recovered": false,
+        "final_has_activation": false,
+        "final_gap": 0.37519531250000004,
+        "best_gap": 0.37519531250000004,
+        "final_winner": {
+          "id": 51,
+          "batch_size": 471,
+          "activation": "sigmoid",
+          "fitness": 0.6248046875,
+          "birth": 10,
+          "parents": [
+            46,
+            38
+          ],
+          "age": 2
+        },
+        "historical_best": {
+          "id": 9,
+          "batch_size": 471,
+          "activation": "sigmoid",
+          "fitness": 0.6248046875,
+          "birth": 0,
+          "parents": null,
+          "age": 12
+        },
+        "unique_evaluated": 13
+      },
+      {
+        "seed": 421,
+        "initial_seed": 10421,
+        "initial": [
+          [
+            741,
+            "relu"
+          ],
+          [
+            929,
+            "sigmoid"
+          ],
+          [
+            774,
+            "sigmoid"
+          ],
+          [
+            219,
+            "relu"
+          ],
+          [
+            726,
+            "sigmoid"
+          ],
+          [
+            125,
+            "relu"
+          ],
+          [
+            17,
+            "sigmoid"
+          ],
+          [
+            36,
+            "sigmoid"
+          ],
+          [
+            77,
+            "sigmoid"
+          ],
+          [
+            471,
+            "sigmoid"
+          ],
+          [
+            471,
+            "sigmoid"
+          ],
+          [
+            717,
+            "relu"
+          ]
+        ],
+        "mutation": true,
+        "offspring_attempts": 48,
+        "recovered": true,
+        "final_has_activation": true,
+        "final_gap": 0.0029296875,
+        "best_gap": 0.0029296875,
+        "final_winner": {
+          "id": 56,
+          "batch_size": 311,
+          "activation": "tanh",
+          "fitness": 0.9970703125,
+          "birth": 12,
+          "parents": [
+            50,
+            48
+          ],
+          "age": 0
+        },
+        "historical_best": {
+          "id": 56,
+          "batch_size": 311,
+          "activation": "tanh",
+          "fitness": 0.9970703125,
+          "birth": 12,
+          "parents": [
+            50,
+            48
+          ],
+          "age": 0
+        },
+        "unique_evaluated": 31
+      }
+    ],
+    "summary": {
+      "disabled": {
+        "recovered": 0,
+        "final_has_activation": 0,
+        "mean_final_gap": 0.37749023437500007,
+        "mean_best_gap": 0.33381347656250004,
+        "mean_unique_evaluated": 16,
+        "exact_final": 0,
+        "exact_visited": 0
+      },
+      "enabled": {
+        "recovered": 12,
+        "final_has_activation": 12,
+        "mean_final_gap": 0.029622395833333332,
+        "mean_best_gap": 0.021809895833333332,
+        "mean_unique_evaluated": 39.666666666666664,
+        "exact_final": 0,
+        "exact_visited": 0
+      }
+    },
+    "matched": true
+  },
+  "metric": {
+    "constant_macro_f1": 0.08888888888888888,
+    "expected": 0.08888888888888888,
+    "per_class": [
+      0.8888888888888888,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "class_counts": [
+      8,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "partial_batches": [
+      16,
+      16,
+      3
+    ],
+    "matched": true
+  },
+  "settings": {
+    "roulette_seed": 2201,
+    "parent_draws": 60000,
+    "probability_tolerance": 0.01,
+    "objective_seeds": [
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421
+    ],
+    "objective_ga": {
+      "population_size": 12,
+      "offspring": 4,
+      "generations": 12,
+      "batch_mutation": 0.35,
+      "activation_mutation": 0.25
+    },
+    "expected_activation_recovery_min_seeds": 10,
+    "real_control": {
+      "chromosome": [
+        64,
+        "relu"
+      ],
+      "epochs": 8,
+      "permutation_seed": 49005,
+      "expected_minimum_drop": 0.15
+    }
+  },
+  "execution": {
+    "command": "/opt/tljh/user/bin/python -m part1 controls --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu",
+    "hostname": "535762d74a1c",
+    "allocation": "9ba0e41d-308d-5884-cfd0-3f4fd2a20fdb",
+    "visible_devices": null,
+    "nvidia_visible_devices": null,
+    "os": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "python": "3.12.6 | packaged by conda-forge | (main, Sep 22 2024, 14:16:49) [GCC 13.3.0]",
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cu130",
+    "cuda_build": "13.0",
+    "matplotlib": "3.11.2",
+    "torch_threads": 2,
+    "device": "cpu",
+    "deterministic_algorithms": true
+  }
+}

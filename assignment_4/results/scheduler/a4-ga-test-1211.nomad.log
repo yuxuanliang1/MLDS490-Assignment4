@@ -1,0 +1,17 @@
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:14:37Z
++ hostname
+e0667b2e2ad2
++ printf 'Nomad allocation %s\n' d83bfdc9-9ecc-db3d-0abf-eaa12a887d05
+Nomad allocation d83bfdc9-9ecc-db3d-0abf-eaa12a887d05
++ uname -a
+Linux e0667b2e2ad2 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux
++ /opt/tljh/user/bin/python --version
+Python 3.12.6
++ [[ cpu == cuda ]]
++ case "$stage" in
++ run test
++ /opt/tljh/user/bin/python -u -m part1 test --data /nfs/home/fqu0882/mlds490/assignment4-20261211/input --output /nfs/home/fqu0882/mlds490/assignment4-20261211/results --device cpu
+Official test macro-F1 = 0.909231036
++ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-11T06:14:39Z
